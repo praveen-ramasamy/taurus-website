@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Taurus Polymers - Industrial Excellence since 2001</title>
+    <meta name="description"
+        content="Learn about Taurus Polymers, a premier manufacturer of industrial plastic crates in Tamil Nadu. ISO 9001:2015 certified quality.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .bg-navy {
+            background-color: #0B2D4D;
+        }
+
+        .text-navy {
+            color: #0B2D4D;
+        }
+
+        .text-orange {
+            color: #F26522;
+        }
+
+        .bg-orange {
+            background-color: #F26522;
+        }
+
+        .border-orange {
+            border-color: #F26522;
+        }
+
+        [x-cloak] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body class="bg-white text-slate-900" x-data="{ mobileMenu: false, scrolled: false }"
+    @scroll.window="scrolled = (window.pageYOffset > 50)">
+
+    <header :class="scrolled ? 'bg-[#0B2D4D] shadow-2xl py-2' : 'bg-[#0B2D4D] py-3'"
+        class="fixed w-full z-50 transition-all duration-500">
+
+        <nav class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <img src="logo.jpeg" alt="Taurus Polymers Logo"
+                    class="h-9 md:h-11 object-contain rounded-[5px] bg-white p-1">
+                <div class="flex flex-col">
+                    <span
+                        class="text-lg md:text-xl font-black text-white leading-none tracking-tighter uppercase">Taurus</span>
+                    <span
+                        class="text-[9px] md:text-xs font-bold text-[#F26522] tracking-[0.2em] leading-none mt-1 uppercase">Polymers</span>
+                </div>
+            </div>
+
+            <div
+                class="hidden lg:flex space-x-8 items-center text-[11px] font-bold uppercase tracking-[0.15em] text-white">
+                <a href="index.html" class="hover:text-[#F26522] transition-colors">Home</a>
+                <a href="about.html"
+                    class="text-[#F26522] relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-[#F26522]">About</a>
+
+                <a href="products.html" class="hover:text-[#F26522] transition-colors">
+                    Products
+                </a>
+
+                <a href="contact.html" class="hover:text-[#F26522] transition-colors">Contact</a>
+
+                <a href="contact.html"
+                    class="bg-[#F26522] px-5 py-2 rounded-full text-white hover:bg-white hover:text-[#0B2D4D] transition-all duration-300 shadow-xl">
+                    Get Quote
+                </a>
+            </div>
+
+            <button @click="mobileMenu = true" class="lg:hidden text-white transition-transform active:scale-95">
+                <i data-lucide="menu" class="w-7 h-7"></i>
+            </button>
+        </nav>
+    </header>
+
+    <div x-cloak x-show="mobileMenu" class="fixed inset-0 z-[100] flex justify-end">
+        <div x-show="mobileMenu" x-transition:enter="transition duration-300" x-transition:enter-start="opacity-0"
+            x-transition:enter-end="opacity-100" class="absolute inset-0 bg-[#0B2D4D]/80 backdrop-blur-sm"
+            @click="mobileMenu = false"></div>
+
+        <div x-show="mobileMenu" x-transition:enter="transition ease-out duration-500 transform"
+            x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0"
+            class="relative bg-[#0B2D4D] w-80 h-full p-10 shadow-2xl border-l border-white/10">
+
+            <button @click="mobileMenu = false" class="absolute top-6 right-6 text-white hover:text-[#F26522]">
+                <i data-lucide="x" class="w-8 h-8"></i>
+            </button>
+
+            <div class="flex flex-col space-y-8 mt-16 text-xl font-bold text-white uppercase tracking-widest">
+                <a href="index.html" @click="mobileMenu = false" class="hover:text-[#F26522] transition">Home</a>
+                <a href="about.html" @click="mobileMenu = false" class="text-[#F26522]">About</a>
+
+                <a href="products.html" @click="mobileMenu = false" class="hover:text-[#F26522] transition">Products</a>
+
+                <a href="contact.html" @click="mobileMenu = false" class="hover:text-[#F26522] transition">Contact</a>
+
+                <a href="contact.html" @click="mobileMenu = false"
+                    class="bg-[#F26522] text-center py-4 rounded-xl mt-4 shadow-lg active:scale-95 transition-transform text-white">
+                    Request Quote
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <section class="relative pt-48 pb-24 bg-navy overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-orange/5 rounded-l-full blur-3xl"></div>
+
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <h1 class="text-5xl md:text-7xl font-black text-white mb-6 tracking-tighter uppercase">
+                Our <span class="text-orange">Legacy</span>
+            </h1>
+
+            <p class="text-xl text-gray-300 max-w-2xl leading-relaxed mx-auto">
+                Pioneering heavy-duty industrial storage solutions since 2001. Built to endure India's toughest supply
+                chains.
+            </p>
+        </div>
+    </section>
+
+    <section class="py-24">
+        <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+            <div class="relative group">
+                <img src="factory-img.jpg" alt="Plant"
+                    class="rounded-[40px] shadow-2xl relative z-10 grayscale group-hover:grayscale-0 transition-all duration-700">
+                <div
+                    class="absolute -bottom-10 -right-10 w-64 h-64 bg-orange rounded-[40px] -z-0 hidden md:block opacity-20">
+                </div>
+            </div>
+            <div>
+                <span class="text-orange font-black uppercase tracking-widest text-sm">Founded in 2001</span>
+                <h2 class="text-4xl md:text-5xl font-black text-navy mt-4 mb-8 leading-tight">Driven by Precision, Built
+                    for Strength</h2>
+                <div class="space-y-6 text-gray-600 leading-relaxed text-lg font-medium">
+                    <p>Based in <span class="text-navy font-bold">Mathur, Pudukkottai</span>, Taurus Polymers has
+                        evolved into a leading force in high-grade injection molding.</p>
+                    <p>Our facility handles the entire lifecycle of industrial crates, from raw virgin polymer selection
+                        to rigorous stress-testing, ensuring every unit meets ISO 9001:2015 standards.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="py-24 bg-navy relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10"
+            style="background-image: radial-gradient(#F26522 1px, transparent 1px); background-size: 30px 30px;"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+                <div class="order-2 lg:order-1">
+                    <h2 class="text-4xl md:text-5xl font-black text-white leading-tight mb-8">
+                        Massive Scale. <br>
+                        <span class="text-orange">Zero Compromise.</span>
+                    </h2>
+
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div
+                            class="bg-white/5 border border-white/10 p-6 rounded-2xl hover:border-orange transition-colors">
+                            <p class="text-orange font-black text-4xl mb-2">5000+</p>
+                            <p class="text-gray-300 font-bold uppercase text-xs tracking-widest">Units Daily Capacity
+                            </p>
+                        </div>
+                        <div
+                            class="bg-white/5 border border-white/10 p-6 rounded-2xl hover:border-orange transition-colors">
+                            <p class="text-orange font-black text-4xl mb-2">12</p>
+                            <p class="text-gray-300 font-bold uppercase text-xs tracking-widest">Injection Machines</p>
+                        </div>
+                        <div
+                            class="bg-white/5 border border-white/10 p-6 rounded-2xl hover:border-orange transition-colors">
+                            <p class="text-orange font-black text-4xl mb-2">25k</p>
+                            <p class="text-gray-300 font-bold uppercase text-xs tracking-widest">Sq. Ft. Facility</p>
+                        </div>
+                        <div
+                            class="bg-white/5 border border-white/10 p-6 rounded-2xl hover:border-orange transition-colors">
+                            <p class="text-orange font-black text-4xl mb-2">24/7</p>
+                            <p class="text-gray-300 font-bold uppercase text-xs tracking-widest">Production Cycle</p>
+                        </div>
+                    </div>
+
+                    <p class="mt-10 text-gray-400 leading-relaxed italic border-l-2 border-orange pl-4">
+                        "Our Pudukkottai facility operates with cutting-edge heavy-duty injection molding technology,
+                        ensuring that every Taurus crate meets the same high-tensile strength standard."
+                    </p>
+                </div>
+
+                <div class="order-1 lg:order-2 relative">
+                    <div class="relative z-10 rounded-[40px] overflow-hidden border-8 border-white/5 shadow-2xl">
+                        <img src="machine.jpg"
+                            alt="Injection Molding Machine" class="w-full h-full object-cover">
+                        <div
+                            class="absolute top-6 right-6 bg-orange text-white px-6 py-4 rounded-2xl font-black text-center shadow-xl animate-bounce">
+                            <p class="text-xs uppercase tracking-tighter">Made in</p>
+                            <p class="text-xl">INDIA</p>
+                        </div>
+                    </div>
+                    <div class="absolute -top-20 -right-20 w-80 h-80 bg-orange/20 rounded-full blur-[100px]"></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <section class="py-24 bg-white">
+        <div class="container mx-auto px-6 text-left">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                <div class="max-w-2xl">
+                    <span class="text-orange font-black uppercase tracking-widest text-sm italic">Precision
+                        Testing</span>
+                    <h2 class="text-4xl md:text-5xl font-black text-[#0B2D4D] mt-4 uppercase tracking-tighter">Built to
+                        Survive <span class="text-orange">Everything.</span></h2>
+                </div>
+                <p class="text-gray-500 font-medium max-w-xs border-l-2 border-gray-200 pl-4">
+                    Every batch of Taurus crates undergoes 4 rigorous stress tests before leaving the Mathur facility.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-6">
+                <div
+                    class="group p-8 bg-gray-50 rounded-[40px] hover:bg-[#0B2D4D] transition-all duration-500 cursor-default shadow-sm hover:shadow-2xl">
+                    <div
+                        class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-sm mb-8 transition-all duration-500">
+                        <i data-lucide="arrow-down-to-dot" class="text-orange w-7 h-7"></i>
+                    </div>
+                    <h4
+                        class="text-xl font-black text-[#0B2D4D] mb-4 group-hover:text-white transition-colors duration-300">
+                        Drop Test</h4>
+                    <p
+                        class="text-sm text-gray-500 leading-relaxed group-hover:text-gray-300 transition-colors duration-300">
+                        Impact resistance tested from 3 meters with a full load.</p>
+                </div>
+
+                <div
+                    class="group p-8 bg-gray-50 rounded-[40px] hover:bg-[#0B2D4D] transition-all duration-500 cursor-default shadow-sm hover:shadow-2xl">
+                    <div
+                        class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-sm mb-8 transition-all duration-500">
+                        <i data-lucide="layers" class="text-orange w-7 h-7"></i>
+                    </div>
+                    <h4
+                        class="text-xl font-black text-[#0B2D4D] mb-4 group-hover:text-white transition-colors duration-300">
+                        Stacking Test</h4>
+                    <p
+                        class="text-sm text-gray-500 leading-relaxed group-hover:text-gray-300 transition-colors duration-300">
+                        Verified to support up to 500kg of vertical pressure.</p>
+                </div>
+
+                <div
+                    class="group p-8 bg-gray-50 rounded-[40px] hover:bg-[#0B2D4D] transition-all duration-500 cursor-default shadow-sm hover:shadow-2xl">
+                    <div
+                        class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-sm mb-8 transition-all duration-500">
+                        <i data-lucide="thermometer-snowflake" class="text-orange w-7 h-7"></i>
+                    </div>
+                    <h4
+                        class="text-xl font-black text-[#0B2D4D] mb-4 group-hover:text-white transition-colors duration-300">
+                        Thermal Test</h4>
+                    <p
+                        class="text-sm text-gray-500 leading-relaxed group-hover:text-gray-300 transition-colors duration-300">
+                        Performance tested from -20°C to +60°C.</p>
+                </div>
+
+                <div
+                    class="group p-8 bg-gray-50 rounded-[40px] hover:bg-[#0B2D4D] transition-all duration-500 cursor-default shadow-sm hover:shadow-2xl">
+                    <div
+                        class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-sm mb-8 transition-all duration-500">
+                        <i data-lucide="flask-conical" class="text-orange w-7 h-7"></i>
+                    </div>
+                    <h4
+                        class="text-xl font-black text-[#0B2D4D] mb-4 group-hover:text-white transition-colors duration-300">
+                        Chemical Test</h4>
+                    <p
+                        class="text-sm text-gray-500 leading-relaxed group-hover:text-gray-300 transition-colors duration-300">
+                        Resistance to oils, acids, and industrial solvents.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-navy text-white pt-24 pb-12 border-t border-white/5">
+        <div class="container mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12 mb-20">
+
+            <div class="col-span-1">
+                <div class="flex items-center space-x-3 mb-8">
+                    <img src="logo.jpeg" alt="Taurus Polymers"
+                        class="h-12 w-12 rounded-lg object-contain bg-white p-1 shadow-lg">
+                    <div class="flex flex-col">
+                        <span class="text-xl font-black tracking-tighter leading-none">TAURUS</span>
+                        <span
+                            class="text-[10px] font-bold text-orange tracking-[0.2em] leading-none uppercase mt-1">Polymers</span>
+                    </div>
+                </div>
+                <p class="text-gray-400 leading-relaxed text-sm">
+                    Precision-engineered plastic storage solutions for the global industrial landscape. Made in India,
+                    Trusted Worldwide.
+                </p>
+            </div>
+
+            <div>
+                <h4 class="text-sm font-black uppercase tracking-[0.2em] text-orange mb-8">Navigation</h4>
+                <ul class="space-y-4 text-gray-300 font-medium text-sm">
+                    <li><a href="index.html"
+                            class="hover:text-orange transition-colors duration-300 flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 bg-orange rounded-full"></span> Home</a></li>
+                    <li><a href="about.html"
+                            class="hover:text-orange transition-colors duration-300 flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 bg-orange rounded-full"></span> About Us</a></li>
+                    <li><a href="products.html"
+                            class="hover:text-orange transition-colors duration-300 flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 bg-orange rounded-full"></span> Products</a></li>
+                    <li><a href="contact.html"
+                            class="hover:text-orange transition-colors duration-300 flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 bg-orange rounded-full"></span> Contact</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-sm font-black uppercase tracking-[0.2em] text-orange mb-8">Headquarters</h4>
+                <div class="space-y-4 text-gray-300 text-sm">
+                    <p class="leading-loose">
+                        <strong class="text-white block mb-1">Factory & Office:</strong>
+                        394, SF No. 11/1B, Main Road,<br>
+                        Mathur, Pudukkottai District,<br>
+                        Tamil Nadu – 622 515
+                    </p>
+                    <div class="pt-2">
+                        <p class="text-[10px] font-black uppercase text-gray-500 tracking-widest mb-1">Direct Line</p>
+                        <a href="tel:+918667892256"
+                            class="text-lg font-black text-white hover:text-orange transition-colors flex items-center gap-2">
+                            <i data-lucide="phone-call" class="w-4 h-4 text-orange"></i> 86678 92256
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-sm font-black uppercase tracking-[0.2em] text-orange mb-8">Resources</h4>
+                <div class="flex flex-col space-y-3">
+
+                    <a href="#gallery"
+                        class="group flex items-center space-x-3 bg-white/5 p-3 rounded-xl hover:bg-orange transition-all duration-300">
+                        <img src="logo.jpeg" class="w-6 h-6 rounded-md object-contain bg-white p-0.5">
+                        <span
+                            class="text-xs font-bold text-gray-300 group-hover:text-white uppercase tracking-wider">Photo
+                            Gallery</span>
+                    </a>
+
+                    <a href="catalog.pdf" target="_blank"
+                        class="group flex items-center space-x-3 bg-white/5 p-3 rounded-xl hover:bg-orange transition-all duration-300">
+                        <img src="logo.jpeg" class="w-6 h-6 rounded-md object-contain bg-white p-0.5">
+                        <span
+                            class="text-xs font-bold text-gray-300 group-hover:text-white uppercase tracking-wider">Download
+                            Catalog</span>
+                    </a>
+
+                    <div class="mt-4 p-3 border border-white/5 rounded-xl bg-navy/50">
+                        <p class="text-[9px] text-gray-500 font-black uppercase tracking-[0.2em] mb-1">GST Registration
+                        </p>
+                        <p class="text-xs text-orange font-mono font-bold">33AAYFT7271Q1Z0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div
+            class="container mx-auto px-6 pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-gray-500 text-[10px] font-bold uppercase tracking-[0.2em]">
+            <div class="flex items-center space-x-2">
+                <span>© 2026 TAURUS POLYMERS PVT LTD.</span>
+            </div>
+            <div class="mt-4 md:mt-0 flex items-center space-x-6">
+                <span class="flex items-center gap-2"><i data-lucide="shield-check" class="w-3 h-3 text-orange"></i> ISO
+                    9001:2015 CERTIFIED</span>
+                <span class="hidden md:inline">|</span>
+                <span>MADE IN INDIA</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

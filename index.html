@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taurus Polymers | Premium Industrial Plastic Crates Manufacturer</title>
+    <meta name="description"
+        content="India's leading manufacturer of high-strength industrial plastic crates. Certified ISO 9001:2015 quality for automotive and retail logistics.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .bg-navy {
+            background-color: #0B2D4D;
+        }
+
+        .text-navy {
+            color: #0B2D4D;
+        }
+
+        .text-orange {
+            color: #F26522;
+        }
+
+        .bg-orange {
+            background-color: #F26522;
+        }
+
+        .border-orange {
+            border-color: #F26522;
+        }
+
+        /* Fluid Typography for Hero Title */
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw + 1rem, 8rem);
+            line-height: 1.1;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(90deg, rgba(11, 45, 77, 0.95) 0%, rgba(11, 45, 77, 0.7) 50%, rgba(11, 45, 77, 0.2) 100%);
+        }
+
+        [x-cloak] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body class="bg-white text-slate-900" x-data="{ mobileMenu: false, scrolled: false }"
+    @scroll.window="scrolled = (window.pageYOffset > 50)">
+    <header :class="scrolled ? 'bg-navy shadow-2xl py-2' : 'bg-transparent py-3'"
+        class="fixed w-full z-50 transition-all duration-500">
+
+        <nav class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <img src="logo.jpeg" alt="Taurus Polymers Logo" class="h-8 md:h-10 object-contain"
+                    style="border-radius: 4px;">
+                <div class="flex flex-col">
+                    <span
+                        class="text-lg md:text-xl font-black text-white leading-none tracking-tighter uppercase">Taurus</span>
+                    <span
+                        class="text-[8px] md:text-[10px] font-bold text-orange tracking-[0.2em] leading-none mt-1 uppercase">Polymers</span>
+                </div>
+            </div>
+
+            <div
+                class="hidden lg:flex space-x-8 items-center text-[11px] font-bold uppercase tracking-[0.15em] text-white">
+                <a href="index.html"
+                    class="text-[#F26522] relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-[#F26522]">Home</a>
+                <a href="about.html" class="hover:text-orange transition-colors">About</a>
+                <a href="products.html" class="hover:text-orange transition-colors">Products</a>
+                <a href="contact.html" class="hover:text-orange transition-colors">Contact</a>
+
+                <a href="contact.html"
+                    class="bg-orange px-5 py-2 rounded-full text-white hover:bg-white hover:text-navy transition-all duration-300 shadow-xl">
+                    Get Quote
+                </a>
+            </div>
+
+            <button @click="mobileMenu = true" class="lg:hidden text-white">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </nav>
+    </header>
+
+    <div x-cloak x-show="mobileMenu" class="fixed inset-0 z-[100] flex justify-end">
+        <div x-show="mobileMenu" x-transition:enter="transition duration-300" x-transition:enter-start="opacity-0"
+            x-transition:enter-end="opacity-100" class="absolute inset-0 bg-navy/80 backdrop-blur-sm"
+            @click="mobileMenu = false"></div>
+        <div x-show="mobileMenu" x-transition:enter="transition ease-out duration-500 transform"
+            x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0"
+            class="relative bg-navy w-80 h-full p-10 shadow-2xl border-l border-white/10">
+            <button @click="mobileMenu = false" class="absolute top-6 right-6 text-white hover:text-orange"><i
+                    data-lucide="x" class="w-8 h-8"></i></button>
+            <div class="flex flex-col space-y-8 mt-16 text-xl font-bold text-white uppercase tracking-widest">
+                <a href="index.html" class="text-orange">Home</a>
+                <a href="about.html" @click="mobileMenu = false">About</a>
+                <a href="products.html" @click="mobileMenu = false">Products</a>
+                <a href="industries.html" @click="mobileMenu = false">Industries</a>
+                <a href="contact.html" @click="mobileMenu = false">Contact</a>
+                <a href="contact.html" class="bg-orange text-center py-4 rounded-xl mt-4">Request Quote</a>
+            </div>
+        </div>
+    </div>
+
+    <section class="relative h-screen bg-navy overflow-hidden" x-data="{ 
+        active: 0, 
+        slides: [
+            { t1: 'High-Strength', t2: 'Plastic Crates', p: 'Heavy-duty storage solutions engineered for India\'s toughest industrial environments.', img: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=2000' },
+            { t1: 'Reliable', t2: 'Storage Solutions', p: 'Optimizing supply chains across automotive, retail, and pharmaceutical sectors.', img: 'https://images.unsplash.com/photo-1553413077-190dd305871c?q=80&w=2000' },
+            { t1: 'Custom', t2: 'Molding Services', p: 'State-of-the-art manufacturing facilities delivering precision-engineered plastic products.', img: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2000' }
+        ],
+        next() { this.active = (this.active + 1) % this.slides.length },
+        prev() { this.active = (this.active - 1 + this.slides.length) % this.slides.length }
+    }" x-init="setInterval(() => next(), 8000)">
+
+        <template x-for="(slide, index) in slides" :key="index">
+            <div x-show="active === index" x-transition:enter="transition duration-1000 ease-in-out"
+                x-transition:enter-start="opacity-0 scale-105" x-transition:enter-end="opacity-100 scale-100"
+                class="absolute inset-0">
+                <img :src="slide.img" class="w-full h-full object-cover">
+                <div class="absolute inset-0 hero-gradient flex items-center">
+                    <div class="container mx-auto px-6">
+                        <div class="max-w-5xl">
+                            <h1 class="hero-title font-black text-white mb-6 tracking-tight">
+                                <span x-text="slide.t1" class="block"></span>
+                                <span class="text-orange" x-text="slide.t2"></span>
+                            </h1>
+                            <p class="text-lg md:text-2xl text-gray-300 mb-10 leading-relaxed max-w-2xl"
+                                x-text="slide.p"></p>
+                            <div class="flex flex-col sm:flex-row gap-4">
+                                <a href="products.html"
+                                    class="bg-orange text-white px-10 py-4 rounded-full font-black uppercase tracking-widest hover:bg-white hover:text-navy transition duration-300 shadow-2xl text-center">View
+                                    Collection</a>
+                                <a href="contact.html"
+                                    class="border-2 border-white/30 backdrop-blur-md text-white px-10 py-4 rounded-full font-black uppercase tracking-widest hover:border-orange hover:bg-orange transition duration-300 text-center">Contact
+                                    Us</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <button @click="prev()"
+            class="absolute left-8 top-1/2 -translate-y-1/2 z-40 p-4 rounded-full border border-white/20 text-white hover:bg-orange hover:border-orange transition-all duration-300 hidden xl:block group">
+            <i data-lucide="chevron-left" class="w-8 h-8"></i>
+        </button>
+        <button @click="next()"
+            class="absolute right-8 top-1/2 -translate-y-1/2 z-40 p-4 rounded-full border border-white/20 text-white hover:bg-orange hover:border-orange transition-all duration-300 hidden xl:block group">
+            <i data-lucide="chevron-right" class="w-8 h-8"></i>
+        </button>
+
+        <div class="absolute bottom-12 left-6 z-40 flex items-center space-x-4">
+            <template x-for="(slide, i) in slides" :key="i">
+                <button @click="active = i" :class="active === i ? 'bg-orange w-16' : 'bg-white/30 w-4'"
+                    class="h-1 rounded-full transition-all duration-500"></button>
+            </template>
+        </div>
+    </section>
+    <!-- ===== STATS SECTION ===== -->
+    <section class="relative z-10 -mt-16 container mx-auto px-6 mb-24">
+        <div
+            class="grid grid-cols-2 md:grid-cols-4 bg-white shadow-2xl rounded-3xl overflow-hidden divide-x divide-y md:divide-y-0 divide-gray-100">
+            <div class="p-8 md:p-10 text-center">
+                <h3 class="text-3xl md:text-4xl font-black text-navy mb-2">25+</h3>
+                <p class="text-gray-500 font-bold uppercase tracking-tighter text-[10px] md:text-sm">Years Experience
+                </p>
+            </div>
+            <div class="p-8 md:p-10 text-center">
+                <h3 class="text-3xl md:text-4xl font-black text-navy mb-2">500k+</h3>
+                <p class="text-gray-500 font-bold uppercase tracking-tighter text-[10px] md:text-sm">Crates Delivered
+                </p>
+            </div>
+            <div class="p-8 md:p-10 text-center border-t md:border-t-0">
+                <h3 class="text-3xl md:text-4xl font-black text-navy mb-2">120+</h3>
+                <p class="text-gray-500 font-bold uppercase tracking-tighter text-[10px] md:text-sm">Corporate Clients
+                </p>
+            </div>
+            <div class="p-8 md:p-10 text-center border-t md:border-t-0">
+                <h3 class="text-3xl md:text-4xl font-black text-navy mb-2">100%</h3>
+                <p class="text-gray-500 font-bold uppercase tracking-tighter text-[10px] md:text-sm">Recyclable Plastic
+                </p>
+            </div>
+        </div>
+    </section>
+    <!-- ===== ABOUT COMPANY ===== -->
+    <section class="py-24 bg-gray-50">
+        <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+
+            <div>
+                <h2 class="text-4xl font-black text-navy mb-6">
+                    Trusted Plastic Manufacturing Experts
+                </h2>
+                <p class="text-gray-600 mb-6 leading-relaxed">
+                    Taurus Polymers is a leading manufacturer of high-quality plastic crates and industrial storage
+                    solutions.
+                    With advanced molding technology and strict quality control, we deliver durable, reliable, and
+                    cost-effective products.
+                </p>
+
+                <ul class="space-y-3 text-gray-700 font-medium">
+                    <li>✔ ISO Certified Manufacturing</li>
+                    <li>✔ Custom Design Solutions</li>
+                    <li>✔ High Load Capacity Products</li>
+                    <li>✔ Nationwide Supply</li>
+                </ul>
+            </div>
+
+            <div>
+                <img src="tarus-polymers-logo.jpeg" class="rounded-3xl shadow-xl">
+            </div>
+
+        </div>
+    </section>
+    <!-- ===== PRODUCTS SECTION ===== -->
+    <section class="py-24 bg-white">
+        <div class="container mx-auto px-6 text-center mb-16">
+            <h2 class="text-4xl font-black text-navy">Our Products</h2>
+            <p class="text-gray-500 mt-4">High-quality industrial plastic crate solutions</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 container mx-auto px-6">
+
+            <!-- CARD 1 -->
+            <div
+                class="group relative bg-white shadow-xl rounded-2xl overflow-hidden transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl">
+                <div
+                    class="absolute inset-0 border-2 border-transparent group-hover:border-orange/40 rounded-2xl transition duration-500 pointer-events-none">
+                </div>
+                <div class="h-56 w-full overflow-hidden">
+                    <img src="https://www.cromaplast.co.in/assets/upload/pages/category/cover/1729148083.jpg"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        alt="Industrial Plastic Crates">
+                </div>
+                <div class="p-6">
+                    <h4 class="text-xl font-bold text-navy transition duration-300 group-hover:text-orange">Industrial
+                        Crates</h4>
+                    <p class="text-gray-500 mt-2 transition duration-300 group-hover:text-gray-700">
+                        Heavy-duty crates designed for safe storage and transportation in industrial environments.
+                    </p>
+                </div>
+            </div>
+
+            <!-- CARD 2 -->
+            <div
+                class="group relative bg-white shadow-xl rounded-2xl overflow-hidden transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl">
+                <div
+                    class="absolute inset-0 border-2 border-transparent group-hover:border-orange/40 rounded-2xl transition duration-500 pointer-events-none">
+                </div>
+                <div class="h-56 w-full overflow-hidden">
+                    <img src="http://cromaplast.co.in/assets/upload/pages/category/cover/1729148365.jpg"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        alt="Milk Crates">
+                </div>
+                <div class="p-6">
+                    <h4 class="text-xl font-bold text-navy transition duration-300 group-hover:text-orange">Milk Pouch
+                        Crates</h4>
+                    <p class="text-gray-500 mt-2 transition duration-300 group-hover:text-gray-700">
+                        Durable and hygienic crates ideal for milk pouch storage and distribution.
+                    </p>
+                </div>
+            </div>
+
+            <!-- CARD 3 -->
+            <div
+                class="group relative bg-white shadow-xl rounded-2xl overflow-hidden transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl">
+                <div
+                    class="absolute inset-0 border-2 border-transparent group-hover:border-orange/40 rounded-2xl transition duration-500 pointer-events-none">
+                </div>
+                <div class="h-56 w-full overflow-hidden">
+                    <img src="https://www.cromaplast.co.in/assets/upload/pages/category/cover/1729148492.jpg"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        alt="Fruit Crates">
+                </div>
+                <div class="p-6">
+                    <h4 class="text-xl font-bold text-navy transition duration-300 group-hover:text-orange">Fruit Crates
+                    </h4>
+                    <p class="text-gray-500 mt-2 transition duration-300 group-hover:text-gray-700">
+                        Ventilated crates designed to keep fruits fresh during storage and transport.
+                    </p>
+                </div>
+            </div>
+
+            <!-- CARD 4 -->
+            <div
+                class="group relative bg-white shadow-xl rounded-2xl overflow-hidden transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl">
+                <div
+                    class="absolute inset-0 border-2 border-transparent group-hover:border-orange/40 rounded-2xl transition duration-500 pointer-events-none">
+                </div>
+                <div class="h-56 w-full overflow-hidden">
+                    <img src="https://www.cromaplast.co.in/assets/upload/pages/category/cover/1729148613.jpg"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        alt="Bakery Crates">
+                </div>
+                <div class="p-6">
+                    <h4 class="text-xl font-bold text-navy transition duration-300 group-hover:text-orange">Bakery
+                        Crates</h4>
+                    <p class="text-gray-500 mt-2 transition duration-300 group-hover:text-gray-700">
+                        Lightweight and strong crates perfect for bakery product handling and delivery.
+                    </p>
+                </div>
+            </div>
+
+            <!-- CARD 5 -->
+            <div
+                class="group relative bg-white shadow-xl rounded-2xl overflow-hidden transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl">
+                <div
+                    class="absolute inset-0 border-2 border-transparent group-hover:border-orange/40 rounded-2xl transition duration-500 pointer-events-none">
+                </div>
+                <div class="h-56 w-full overflow-hidden">
+                    <img src="https://www.cromaplast.co.in/assets/upload/pages/category/cover/1729148752.jpg"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        alt="Banana Crates">
+                </div>
+                <div class="p-6">
+                    <h4 class="text-xl font-bold text-navy transition duration-300 group-hover:text-orange">Banana
+                        Crates</h4>
+                    <p class="text-gray-500 mt-2 transition duration-300 group-hover:text-gray-700">
+                        Specially designed crates for safe handling and transportation of bananas.
+                    </p>
+                </div>
+            </div>
+
+            <!-- CARD 6 -->
+            <div
+                class="group relative bg-white shadow-xl rounded-2xl overflow-hidden transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl">
+                <div
+                    class="absolute inset-0 border-2 border-transparent group-hover:border-orange/40 rounded-2xl transition duration-500 pointer-events-none">
+                </div>
+                <div class="h-56 w-full overflow-hidden">
+                    <img src="https://www.cromaplast.co.in/assets/upload/pages/category/cover/1729148913.jpg"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        alt="Super Jumbo Crates">
+                </div>
+                <div class="p-6">
+                    <h4 class="text-xl font-bold text-navy transition duration-300 group-hover:text-orange">Super Jumbo
+                        Crates</h4>
+                    <p class="text-gray-500 mt-2 transition duration-300 group-hover:text-gray-700">
+                        Extra-large capacity crates built for heavy-duty industrial and bulk storage needs.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===== WHY CHOOSE US (UPGRADED) ===== -->
+    <section class="py-24 bg-navy text-white relative overflow-hidden">
+
+        <!-- Background Glow -->
+        <div class="absolute top-0 left-0 w-72 h-72 bg-orange/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-0 w-72 h-72 bg-orange/10 rounded-full blur-3xl"></div>
+
+        <div class="container mx-auto px-6 text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-black">
+                Why Choose <span class="text-orange">Taurus Polymers</span>
+            </h2>
+            <p class="text-gray-400 mt-4">Built for performance. Designed for reliability.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 container mx-auto px-6">
+
+            <!-- CARD 1 -->
+            <div
+                class="group bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-8 text-center transition-all duration-500 hover:-translate-y-3 hover:bg-white/10 hover:shadow-2xl">
+                <div class="mb-4 flex justify-center">
+                    <div
+                        class="w-14 h-14 bg-orange/20 rounded-xl flex items-center justify-center group-hover:bg-orange transition">
+                        <i data-lucide="shield-check" class="text-orange group-hover:text-white"></i>
+                    </div>
+                </div>
+                <h3 class="text-xl font-bold mb-2">High Quality</h3>
+                <p class="text-gray-400 group-hover:text-gray-200">Durable and long-lasting materials</p>
+            </div>
+
+            <!-- CARD 2 -->
+            <div
+                class="group bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-8 text-center transition-all duration-500 hover:-translate-y-3 hover:bg-white/10 hover:shadow-2xl">
+                <div class="mb-4 flex justify-center">
+                    <div
+                        class="w-14 h-14 bg-orange/20 rounded-xl flex items-center justify-center group-hover:bg-orange transition">
+                        <i data-lucide="settings" class="text-orange group-hover:text-white"></i>
+                    </div>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Custom Design</h3>
+                <p class="text-gray-400 group-hover:text-gray-200">Tailored solutions for your needs</p>
+            </div>
+
+            <!-- CARD 3 -->
+            <div
+                class="group bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-8 text-center transition-all duration-500 hover:-translate-y-3 hover:bg-white/10 hover:shadow-2xl">
+                <div class="mb-4 flex justify-center">
+                    <div
+                        class="w-14 h-14 bg-orange/20 rounded-xl flex items-center justify-center group-hover:bg-orange transition">
+                        <i data-lucide="truck" class="text-orange group-hover:text-white"></i>
+                    </div>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Bulk Supply</h3>
+                <p class="text-gray-400 group-hover:text-gray-200">Fast production & delivery</p>
+            </div>
+
+            <!-- CARD 4 -->
+            <div
+                class="group bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-8 text-center transition-all duration-500 hover:-translate-y-3 hover:bg-white/10 hover:shadow-2xl">
+                <div class="mb-4 flex justify-center">
+                    <div
+                        class="w-14 h-14 bg-orange/20 rounded-xl flex items-center justify-center group-hover:bg-orange transition">
+                        <i data-lucide="badge-dollar-sign" class="text-orange group-hover:text-white"></i>
+                    </div>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Affordable</h3>
+                <p class="text-gray-400 group-hover:text-gray-200">Best pricing in market</p>
+            </div>
+
+        </div>
+    </section>
+    <!-- ===== MANUFACTURING PROCESS (RESPONSIVE CLEAN) ===== -->
+    <section class="py-24 bg-gray-50">
+        <div class="container mx-auto px-6">
+
+            <!-- Heading -->
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black text-navy">
+                    How We Manufacture Crates
+                </h2>
+                <p class="text-gray-500 mt-4">
+                    Built with precision for durability and industrial performance
+                </p>
+            </div>
+
+            <!-- Steps -->
+            <div class="grid gap-10 md:grid-cols-2">
+
+                <!-- STEP 1 -->
+                <div class="flex items-start gap-5 group">
+                    <div
+                        class="min-w-[60px] h-[60px] bg-orange text-white rounded-xl flex items-center justify-center text-xl font-bold shadow-lg group-hover:scale-110 transition">
+                        01
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-navy mb-2">Raw Material Selection</h3>
+                        <p class="text-gray-500">
+                            We use high-grade plastic polymers to ensure long life, flexibility, and strength.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- STEP 2 -->
+                <div class="flex items-start gap-5 group">
+                    <div
+                        class="min-w-[60px] h-[60px] bg-orange text-white rounded-xl flex items-center justify-center text-xl font-bold shadow-lg group-hover:scale-110 transition">
+                        02
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-navy mb-2">Injection Molding</h3>
+                        <p class="text-gray-500">
+                            Advanced molding machines shape crates with precision and uniform thickness.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- STEP 3 -->
+                <div class="flex items-start gap-5 group">
+                    <div
+                        class="min-w-[60px] h-[60px] bg-orange text-white rounded-xl flex items-center justify-center text-xl font-bold shadow-lg group-hover:scale-110 transition">
+                        03
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-navy mb-2">Quality Testing</h3>
+                        <p class="text-gray-500">
+                            Every crate is tested for load capacity, durability, and impact resistance.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- STEP 4 -->
+                <div class="flex items-start gap-5 group">
+                    <div
+                        class="min-w-[60px] h-[60px] bg-orange text-white rounded-xl flex items-center justify-center text-xl font-bold shadow-lg group-hover:scale-110 transition">
+                        04
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-navy mb-2">Delivery & Supply</h3>
+                        <p class="text-gray-500">
+                            Fast and reliable delivery network across India for bulk orders.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+    <!-- ===== GALLERY SECTION ===== -->
+    <section class="py-24 bg-gray-50">
+        <div class="container mx-auto px-6">
+
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black text-navy">Our Gallery</h2>
+                <p class="text-gray-500 mt-4">Real products. Real quality.</p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+
+                <div
+                    class="group bg-white rounded-2xl shadow-md overflow-hidden aspect-square transition-all duration-500 hover:shadow-xl hover:-translate-y-2 flex items-center justify-center p-4">
+                    <img src="https://www.cromaplast.co.in/assets/upload/gallery/banner/1729147713.jpg"
+                        class="w-full h-full object-contain transition duration-500 group-hover:scale-110"
+                        loading="lazy">
+                </div>
+
+                <div
+                    class="group bg-white rounded-2xl shadow-md overflow-hidden aspect-square hover:shadow-xl hover:-translate-y-2 flex items-center justify-center p-4">
+                    <img src="https://www.cromaplast.co.in/assets/upload/gallery/banner/1729147718.jpg"
+                        class="w-full h-full object-contain transition duration-500 group-hover:scale-110"
+                        loading="lazy">
+                </div>
+
+                <div
+                    class="group bg-white rounded-2xl shadow-md overflow-hidden aspect-square hover:shadow-xl hover:-translate-y-2 flex items-center justify-center p-4">
+                    <img src="https://www.cromaplast.co.in/assets/upload/gallery/banner/1729147723.jpg"
+                        class="w-full h-full object-contain transition duration-500 group-hover:scale-110"
+                        loading="lazy">
+                </div>
+
+                <div
+                    class="group bg-white rounded-2xl shadow-md overflow-hidden aspect-square hover:shadow-xl hover:-translate-y-2 flex items-center justify-center p-4">
+                    <img src="https://www.cromaplast.co.in/assets/upload/gallery/banner/1729147730.jpg"
+                        class="w-full h-full object-contain transition duration-500 group-hover:scale-110"
+                        loading="lazy">
+                </div>
+
+                <div
+                    class="group bg-white rounded-2xl shadow-md overflow-hidden aspect-square hover:shadow-xl hover:-translate-y-2 flex items-center justify-center p-4">
+                    <img src="https://www.cromaplast.co.in/assets/upload/gallery/banner/1729147736.jpg"
+                        class="w-full h-full object-contain transition duration-500 group-hover:scale-110"
+                        loading="lazy">
+                </div>
+                <div
+                    class="group bg-white rounded-2xl shadow-md overflow-hidden aspect-square hover:shadow-xl hover:-translate-y-2 flex items-center justify-center p-4">
+                    <img src="https://www.cromaplast.co.in/assets/upload/gallery/banner/1729147745.jpg"
+                        class="w-full h-full object-contain transition duration-500 group-hover:scale-110"
+                        loading="lazy">
+                </div>
+                <div
+                    class="group bg-white rounded-2xl shadow-md overflow-hidden aspect-square hover:shadow-xl hover:-translate-y-2 flex items-center justify-center p-4">
+                    <img src="https://www.cromaplast.co.in/assets/upload/gallery/banner/1729147760.jpg"
+                        class="w-full h-full object-contain transition duration-500 group-hover:scale-110"
+                        loading="lazy">
+                </div>
+                <div
+                    class="group bg-white rounded-2xl shadow-md overflow-hidden aspect-square hover:shadow-xl hover:-translate-y-2 flex items-center justify-center p-4">
+                    <img src="https://www.cromaplast.co.in/assets/upload/gallery/banner/1729147768.jpg"
+                        class="w-full h-full object-contain transition duration-500 group-hover:scale-110"
+                        loading="lazy">
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <section class="py-24 bg-white relative">
+        <div class="container mx-auto px-6">
+
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black text-navy uppercase tracking-tighter">
+                    Visit Our <span class="text-orange">Facility</span>
+                </h2>
+                <div class="w-24 h-2 bg-orange mx-auto mt-4 rounded-full"></div>
+                <p class="text-gray-500 mt-6 font-medium">Serving industrial needs from the heart of Pudukkottai.</p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-8 items-stretch">
+
+                <div
+                    class="w-full lg:w-2/3 h-[400px] md:h-[550px] rounded-[30px] overflow-hidden shadow-2xl border-4 border-gray-50 relative group">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3923.4475438234394!2d78.8351!3d10.4654!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bab07e5f5f5f5f5%3A0x0!2zMTDCsDI3JzU1LjQiTiA3OMKwNTAnMDYuNCJF!5e0!3m2!1sen!2sin!4v1713250000000!5m2!1sen!2sin"
+                        class="w-full h-full border-0 grayscale-[20%] group-hover:grayscale-0 transition-all duration-700"
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+
+                <div class="w-full lg:w-1/3 flex flex-col gap-6">
+
+                    <div class="bg-navy p-8 rounded-[30px] text-white shadow-xl flex-grow border-b-8 border-orange">
+                        <h3 class="text-xl font-black mb-6 uppercase tracking-widest text-orange">Contact Details</h3>
+
+                        <div class="space-y-8">
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-white/10 p-3 rounded-xl text-orange">
+                                    <i data-lucide="map-pin" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold uppercase text-gray-400 mb-1">Address</p>
+                                    <p class="text-gray-200 leading-relaxed">
+                                        394, SF No. 11/1B, Main Road,<br>
+                                        Mathur, Pudukkottai District,<br>
+                                        Tamil Nadu – 622 515
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-white/10 p-3 rounded-xl text-orange">
+                                    <i data-lucide="phone-call" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold uppercase text-gray-400 mb-1">Mobile</p>
+                                    <a href="tel:+918667892256" class="text-xl font-black hover:text-orange transition">
+                                        +91 86678 92256
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-white/10 p-3 rounded-xl text-orange">
+                                    <i data-lucide="file-text" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold uppercase text-gray-400 mb-1">Tax Info</p>
+                                    <p class="text-gray-200 font-mono text-sm">GST: 33AAYFT7271Q1Z0</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="https://maps.app.goo.gl/YourActualLink" target="_blank"
+                            class="mt-10 flex items-center justify-center space-x-2 w-full bg-white text-navy py-4 rounded-2xl font-black hover:bg-orange hover:text-white transition-all transform hover:scale-[1.02]">
+                            <i data-lucide="navigation"></i>
+                            <span>GET DIRECTIONS</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- ===== CALL TO ACTION ===== -->
+    <section class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="bg-navy rounded-[40px] md:rounded-[50px] p-10 md:p-20 text-center relative overflow-hidden">
+                <div
+                    class="absolute top-0 right-0 w-64 h-64 bg-orange/10 rounded-full -translate-y-1/2 translate-x-1/2">
+                </div>
+                <h2 class="text-3xl md:text-6xl font-black text-white mb-8">Ready to Optimize Your Logistics?</h2>
+                <p class="text-lg text-gray-400 mb-12 max-w-2xl mx-auto">Get custom pricing for bulk orders or discuss
+                    your specific design requirements with our engineering team today.</p>
+                <div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-6">
+                    <a href="contact.html"
+                        class="w-full md:w-auto bg-orange text-white px-12 py-5 rounded-full font-black text-lg hover:scale-105 transition shadow-2xl">REQUEST
+                        A QUOTE</a>
+                    <a href="tel:+919876543210"
+                        class="text-white font-bold flex items-center space-x-3 hover:text-orange transition">
+                        <i data-lucide="phone-call" class="w-6 h-6"></i>
+                        <span>Speak to an Expert</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-navy text-white pt-24 pb-12 border-t border-white/5">
+        <div class="container mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12 mb-20">
+
+            <div class="col-span-1">
+                <div class="flex items-center space-x-3 mb-8">
+                    <img src="logo.jpeg" alt="Taurus Polymers"
+                        class="h-12 w-12 rounded-lg object-contain bg-white p-1 shadow-lg">
+                    <div class="flex flex-col">
+                        <span class="text-xl font-black tracking-tighter leading-none">TAURUS</span>
+                        <span
+                            class="text-[10px] font-bold text-orange tracking-[0.2em] leading-none uppercase mt-1">Polymers</span>
+                    </div>
+                </div>
+                <p class="text-gray-400 leading-relaxed text-sm">
+                    Precision-engineered plastic storage solutions for the global industrial landscape. Made in India,
+                    Trusted Worldwide.
+                </p>
+            </div>
+
+            <div>
+                <h4 class="text-sm font-black uppercase tracking-[0.2em] text-orange mb-8">Navigation</h4>
+                <ul class="space-y-4 text-gray-300 font-medium text-sm">
+                    <li><a href="index.html"
+                            class="hover:text-orange transition-colors duration-300 flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 bg-orange rounded-full"></span> Home</a></li>
+                    <li><a href="about.html"
+                            class="hover:text-orange transition-colors duration-300 flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 bg-orange rounded-full"></span> About Us</a></li>
+                    <li><a href="products.html"
+                            class="hover:text-orange transition-colors duration-300 flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 bg-orange rounded-full"></span> Products</a></li>
+                    <li><a href="contact.html"
+                            class="hover:text-orange transition-colors duration-300 flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 bg-orange rounded-full"></span> Contact</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-sm font-black uppercase tracking-[0.2em] text-orange mb-8">Headquarters</h4>
+                <div class="space-y-4 text-gray-300 text-sm">
+                    <p class="leading-loose">
+                        <strong class="text-white block mb-1">Factory & Office:</strong>
+                        394, SF No. 11/1B, Main Road,<br>
+                        Mathur, Pudukkottai District,<br>
+                        Tamil Nadu – 622 515
+                    </p>
+                    <div class="pt-2">
+                        <p class="text-[10px] font-black uppercase text-gray-500 tracking-widest mb-1">Direct Line</p>
+                        <a href="tel:+918667892256"
+                            class="text-lg font-black text-white hover:text-orange transition-colors flex items-center gap-2">
+                            <i data-lucide="phone-call" class="w-4 h-4 text-orange"></i> 86678 92256
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-sm font-black uppercase tracking-[0.2em] text-orange mb-8">Resources</h4>
+                <div class="flex flex-col space-y-3">
+
+                    <a href="#gallery"
+                        class="group flex items-center space-x-3 bg-white/5 p-3 rounded-xl hover:bg-orange transition-all duration-300">
+                        <img src="logo.jpeg" class="w-6 h-6 rounded-md object-contain bg-white p-0.5">
+                        <span
+                            class="text-xs font-bold text-gray-300 group-hover:text-white uppercase tracking-wider">Photo
+                            Gallery</span>
+                    </a>
+
+                    <a href="catalog.pdf" target="_blank"
+                        class="group flex items-center space-x-3 bg-white/5 p-3 rounded-xl hover:bg-orange transition-all duration-300">
+                        <img src="logo.jpeg" class="w-6 h-6 rounded-md object-contain bg-white p-0.5">
+                        <span
+                            class="text-xs font-bold text-gray-300 group-hover:text-white uppercase tracking-wider">Download
+                            Catalog</span>
+                    </a>
+
+                    <div class="mt-4 p-3 border border-white/5 rounded-xl bg-navy/50">
+                        <p class="text-[9px] text-gray-500 font-black uppercase tracking-[0.2em] mb-1">GST Registration
+                        </p>
+                        <p class="text-xs text-orange font-mono font-bold">33AAYFT7271Q1Z0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div
+            class="container mx-auto px-6 pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-gray-500 text-[10px] font-bold uppercase tracking-[0.2em]">
+            <div class="flex items-center space-x-2">
+                <span>© 2026 TAURUS POLYMERS PVT LTD.</span>
+            </div>
+            <div class="mt-4 md:mt-0 flex items-center space-x-6">
+                <span class="flex items-center gap-2"><i data-lucide="shield-check" class="w-3 h-3 text-orange"></i> ISO
+                    9001:2015 CERTIFIED</span>
+                <span class="hidden md:inline">|</span>
+                <span>MADE IN INDIA</span>
+            </div>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            lucide.createIcons();
+        });
+    </script>
+</body>
+
+</html>

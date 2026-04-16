@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Taurus Polymers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .bg-navy {
+            background-color: #0B2D4D;
+        }
+
+        .text-orange {
+            color: #F26522;
+        }
+
+        .bg-orange {
+            background-color: #F26522;
+        }
+
+        .form-input:focus {
+            border-color: #F26522;
+            ring: 2px #F26522;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-slate-900" x-data="{ mobileMenu: false, scrolled: false }"
+    @scroll.window="scrolled = (window.pageYOffset > 50)">
+
+    <header :class="scrolled ? 'bg-navy shadow-2xl py-2' : 'bg-navy py-3'"
+        class="fixed w-full z-50 transition-all duration-500">
+
+        <nav class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <img src="logo.jpeg" alt="Taurus Polymers Logo"
+                    class="h-9 md:h-10 object-contain rounded-[5px] bg-white p-1">
+                <div class="flex flex-col">
+                    <span
+                        class="text-lg md:text-xl font-black text-white leading-none tracking-tighter uppercase">Taurus</span>
+                    <span
+                        class="text-[9px] md:text-xs font-bold text-orange tracking-[0.2em] leading-none mt-1 uppercase">Polymers</span>
+                </div>
+            </div>
+
+            <div
+                class="hidden lg:flex space-x-8 items-center text-[11px] font-bold uppercase tracking-[0.15em] text-white">
+                <a href="index.html" class="hover:text-orange transition-colors">Home</a>
+                <a href="about.html" class="hover:text-orange transition-colors">About</a>
+                <a href="products.html" class="hover:text-orange transition-colors">Products</a>
+
+                <a href="contact.html"
+                    class="text-[#F26522] relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-[#F26522]">Contact</a>
+
+                <a href="contact.html"
+                    class="bg-orange px-5 py-2 rounded-full text-white hover:bg-white hover:text-navy transition-all duration-300 shadow-xl">
+                    Get Quote
+                </a>
+            </div>
+
+            <button @click="mobileMenu = true" class="lg:hidden text-white transition-transform active:scale-95">
+                <i data-lucide="menu" class="w-7 h-7"></i>
+            </button>
+        </nav>
+    </header>
+
+    <div x-cloak x-show="mobileMenu" class="fixed inset-0 z-[100] flex justify-end">
+        <div x-show="mobileMenu" x-transition:enter="transition duration-300" x-transition:enter-start="opacity-0"
+            x-transition:enter-end="opacity-100" class="absolute inset-0 bg-navy/80 backdrop-blur-sm"
+            @click="mobileMenu = false"></div>
+
+        <div x-show="mobileMenu" x-transition:enter="transition ease-out duration-500 transform"
+            x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0"
+            class="relative bg-navy w-80 h-full p-10 shadow-2xl border-l border-white/10">
+            <button @click="mobileMenu = false" class="absolute top-6 right-6 text-white hover:text-orange"><i
+                    data-lucide="x" class="w-8 h-8"></i></button>
+
+            <div class="flex flex-col space-y-8 mt-16 text-xl font-bold text-white uppercase tracking-widest">
+                <a href="index.html" @click="mobileMenu = false" class="hover:text-orange transition">Home</a>
+                <a href="about.html" @click="mobileMenu = false" class="text-orange">About</a>
+                <a href="products.html" @click="mobileMenu = false" class="hover:text-orange transition">Products</a>
+                <a href="industries.html" @click="mobileMenu = false"
+                    class="hover:text-orange transition">Industries</a>
+                <a href="contact.html" @click="mobileMenu = false" class="text-[#F26522]">Contact</a>
+                <a href="contact.html" @click="mobileMenu = false"
+                    class="bg-orange text-center py-4 rounded-xl mt-4 shadow-lg active:scale-95 transition-transform">Request
+                    Quote</a>
+            </div>
+        </div>
+    </div>
+    <section class="pt-48 pb-20 bg-navy relative overflow-hidden">
+        <div
+            class="absolute inset-0 opacity-10 bg-[radial-gradient(#F26522_1px,transparent_1px)] [background-size:24px_24px]">
+        </div>
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <h1 class="text-5xl md:text-7xl font-black text-white mb-6 tracking-tighter uppercase">Get In <span
+                    class="text-orange">Touch</span></h1>
+            <p class="text-gray-400 max-w-xl mx-auto text-lg uppercase tracking-widest font-bold">Partner with India’s
+                leading HDPE manufacturer</p>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-orange font-black text-xs uppercase tracking-[0.3em]">Our Process</span>
+                <h2 class="text-3xl md:text-4xl font-black text-navy mt-2 uppercase tracking-tighter">How we handle your
+                    inquiry</h2>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="relative text-center group">
+                    <div
+                        class="w-20 h-20 bg-gray-50 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:bg-orange group-hover:text-white transition-all duration-500 shadow-sm">
+                        <i data-lucide="message-square" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="font-black text-navy uppercase text-sm mb-2">01. Inquiry</h4>
+                    <p class="text-gray-500 text-xs leading-relaxed">Submit your product requirements via our form or
+                        WhatsApp.</p>
+                    <div class="hidden md:block absolute top-10 -right-4 text-gray-200"><i
+                            data-lucide="chevron-right"></i></div>
+                </div>
+                <div class="relative text-center group">
+                    <div
+                        class="w-20 h-20 bg-gray-50 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:bg-orange group-hover:text-white transition-all duration-500 shadow-sm">
+                        <i data-lucide="calculator" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="font-black text-navy uppercase text-sm mb-2">02. Quote</h4>
+                    <p class="text-gray-500 text-xs leading-relaxed">Our team provides a competitive commercial proposal
+                        within 24hrs.</p>
+                    <div class="hidden md:block absolute top-10 -right-4 text-gray-200"><i
+                            data-lucide="chevron-right"></i></div>
+                </div>
+                <div class="relative text-center group">
+                    <div
+                        class="w-20 h-20 bg-gray-50 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:bg-orange group-hover:text-white transition-all duration-500 shadow-sm">
+                        <i data-lucide="truck" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="font-black text-navy uppercase text-sm mb-2">03. Logistics</h4>
+                    <p class="text-gray-500 text-xs leading-relaxed">We coordinate efficient transport to your factory
+                        or warehouse.</p>
+                    <div class="hidden md:block absolute top-10 -right-4 text-gray-200"><i
+                            data-lucide="chevron-right"></i></div>
+                </div>
+                <div class="text-center group">
+                    <div
+                        class="w-20 h-20 bg-gray-50 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:bg-orange group-hover:text-white transition-all duration-500 shadow-sm">
+                        <i data-lucide="check-circle" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="font-black text-navy uppercase text-sm mb-2">04. Delivery</h4>
+                    <p class="text-gray-500 text-xs leading-relaxed">Quality-checked products delivered ready for
+                        immediate use.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20">
+        <div class="container mx-auto px-6">
+            <div
+                class="flex flex-col lg:flex-row bg-white rounded-[40px] shadow-2xl overflow-hidden border border-gray-100">
+
+                <div class="lg:w-2/5 bg-navy p-12 text-white">
+                    <h3 class="text-3xl font-black uppercase tracking-tighter mb-8">Contact <span
+                            class="text-orange">Information</span></h3>
+
+                    <div class="space-y-10">
+                        <div class="flex items-start space-x-6">
+                            <div class="bg-white/10 p-4 rounded-2xl"><i data-lucide="map-pin"
+                                    class="text-orange w-6 h-6"></i></div>
+                            <div>
+                                <h5 class="font-black uppercase text-xs tracking-widest text-gray-400 mb-1">Factory
+                                    Location</h5>
+                                <p class="text-sm leading-relaxed">394, SF No. 11/1B, Main Road, Mathur, Pudukkottai,
+                                    Tamil Nadu – 622 515</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-6">
+                            <div class="bg-white/10 p-4 rounded-2xl"><i data-lucide="phone"
+                                    class="text-orange w-6 h-6"></i></div>
+                            <div>
+                                <h5 class="font-black uppercase text-xs tracking-widest text-gray-400 mb-1">Call Us</h5>
+                                <p class="text-lg font-black">+91 86678 92256</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-6">
+                            <div class="bg-white/10 p-4 rounded-2xl"><i data-lucide="mail"
+                                    class="text-orange w-6 h-6"></i></div>
+                            <div>
+                                <h5 class="font-black uppercase text-xs tracking-widest text-gray-400 mb-1">Email</h5>
+                                <p class="text-sm font-bold">sales@tauruspolymers.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-20 p-8 border border-white/10 rounded-[30px] bg-white/5">
+                        <p class="text-[10px] font-black uppercase tracking-[0.2em] text-orange mb-4">Business Hours</p>
+                        <div class="flex justify-between text-xs mb-2"><span>Mon - Sat</span><span>09:00 AM - 07:00
+                                PM</span></div>
+                        <div class="flex justify-between text-xs text-gray-500"><span>Sunday</span><span>Closed</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:w-3/5 p-12">
+                    <form action="#" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="text-[10px] font-black uppercase tracking-widest text-gray-400 ml-2">Full
+                                    Name</label>
+                                <input type="text"
+                                    class="w-full bg-gray-50 border border-gray-100 rounded-2xl p-4 focus:outline-none focus:border-orange focus:bg-white transition-all"
+                                    placeholder="John Doe">
+                            </div>
+                            <div class="space-y-2">
+                                <label
+                                    class="text-[10px] font-black uppercase tracking-widest text-gray-400 ml-2">Company
+                                    Name</label>
+                                <input type="text"
+                                    class="w-full bg-gray-50 border border-gray-100 rounded-2xl p-4 focus:outline-none focus:border-orange focus:bg-white transition-all"
+                                    placeholder="Enter Company">
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-black uppercase tracking-widest text-gray-400 ml-2">Phone
+                                Number</label>
+                            <input type="tel"
+                                class="w-full bg-gray-50 border border-gray-100 rounded-2xl p-4 focus:outline-none focus:border-orange focus:bg-white transition-all"
+                                placeholder="+91 00000 00000">
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-black uppercase tracking-widest text-gray-400 ml-2">Your
+                                Message</label>
+                            <textarea rows="5"
+                                class="w-full bg-gray-50 border border-gray-100 rounded-3xl p-6 focus:outline-none focus:border-orange focus:bg-white transition-all"
+                                placeholder="Tell us about your requirements..."></textarea>
+                        </div>
+
+                        <button
+                            class="w-full bg-orange text-white font-black uppercase tracking-[0.2em] py-5 rounded-2xl shadow-xl hover:bg-navy transition-all duration-300 transform hover:-translate-y-1">
+                            Send Inquiry Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="h-[400px] w-full bg-gray-200 grayscale hover:grayscale-0 transition-all duration-700">
+        <iframe class="w-full h-full"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3923.456!2d78.8546!3d10.6546!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTDCsDM5JzE2LjYiTiA3OMKwNTEnMTYuNiJF!5e0!3m2!1sen!2sin!4v123456789"
+            style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-navy text-white pt-24 pb-12 border-t border-white/5">
+        <div class="container mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12 mb-20">
+
+            <div class="col-span-1">
+                <div class="flex items-center space-x-3 mb-8">
+                    <img src="logo.jpeg" alt="Taurus Polymers"
+                        class="h-12 w-12 rounded-lg object-contain bg-white p-1 shadow-lg">
+                    <div class="flex flex-col">
+                        <span class="text-xl font-black tracking-tighter leading-none">TAURUS</span>
+                        <span
+                            class="text-[10px] font-bold text-orange tracking-[0.2em] leading-none uppercase mt-1">Polymers</span>
+                    </div>
+                </div>
+                <p class="text-gray-400 leading-relaxed text-sm">
+                    Precision-engineered plastic storage solutions for the global industrial landscape. Made in India,
+                    Trusted Worldwide.
+                </p>
+            </div>
+
+            <div>
+                <h4 class="text-sm font-black uppercase tracking-[0.2em] text-orange mb-8">Navigation</h4>
+                <ul class="space-y-4 text-gray-300 font-medium text-sm">
+                    <li><a href="index.html"
+                            class="hover:text-orange transition-colors duration-300 flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 bg-orange rounded-full"></span> Home</a></li>
+                    <li><a href="about.html"
+                            class="hover:text-orange transition-colors duration-300 flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 bg-orange rounded-full"></span> About Us</a></li>
+                    <li><a href="products.html"
+                            class="hover:text-orange transition-colors duration-300 flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 bg-orange rounded-full"></span> Products</a></li>
+                    <li><a href="contact.html"
+                            class="hover:text-orange transition-colors duration-300 flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 bg-orange rounded-full"></span> Contact</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-sm font-black uppercase tracking-[0.2em] text-orange mb-8">Headquarters</h4>
+                <div class="space-y-4 text-gray-300 text-sm">
+                    <p class="leading-loose">
+                        <strong class="text-white block mb-1">Factory & Office:</strong>
+                        394, SF No. 11/1B, Main Road,<br>
+                        Mathur, Pudukkottai District,<br>
+                        Tamil Nadu – 622 515
+                    </p>
+                    <div class="pt-2">
+                        <p class="text-[10px] font-black uppercase text-gray-500 tracking-widest mb-1">Direct Line</p>
+                        <a href="tel:+918667892256"
+                            class="text-lg font-black text-white hover:text-orange transition-colors flex items-center gap-2">
+                            <i data-lucide="phone-call" class="w-4 h-4 text-orange"></i> 86678 92256
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-sm font-black uppercase tracking-[0.2em] text-orange mb-8">Resources</h4>
+                <div class="flex flex-col space-y-3">
+
+                    <a href="#gallery"
+                        class="group flex items-center space-x-3 bg-white/5 p-3 rounded-xl hover:bg-orange transition-all duration-300">
+                        <img src="logo.jpeg" class="w-6 h-6 rounded-md object-contain bg-white p-0.5">
+                        <span
+                            class="text-xs font-bold text-gray-300 group-hover:text-white uppercase tracking-wider">Photo
+                            Gallery</span>
+                    </a>
+
+                    <a href="catalog.pdf" target="_blank"
+                        class="group flex items-center space-x-3 bg-white/5 p-3 rounded-xl hover:bg-orange transition-all duration-300">
+                        <img src="logo.jpeg" class="w-6 h-6 rounded-md object-contain bg-white p-0.5">
+                        <span
+                            class="text-xs font-bold text-gray-300 group-hover:text-white uppercase tracking-wider">Download
+                            Catalog</span>
+                    </a>
+
+                    <div class="mt-4 p-3 border border-white/5 rounded-xl bg-navy/50">
+                        <p class="text-[9px] text-gray-500 font-black uppercase tracking-[0.2em] mb-1">GST Registration
+                        </p>
+                        <p class="text-xs text-orange font-mono font-bold">33AAYFT7271Q1Z0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div
+            class="container mx-auto px-6 pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-gray-500 text-[10px] font-bold uppercase tracking-[0.2em]">
+            <div class="flex items-center space-x-2">
+                <span>© 2026 TAURUS POLYMERS PVT LTD.</span>
+            </div>
+            <div class="mt-4 md:mt-0 flex items-center space-x-6">
+                <span class="flex items-center gap-2"><i data-lucide="shield-check" class="w-3 h-3 text-orange"></i> ISO
+                    9001:2015 CERTIFIED</span>
+                <span class="hidden md:inline">|</span>
+                <span>MADE IN INDIA</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>
