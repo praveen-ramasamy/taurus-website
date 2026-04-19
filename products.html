@@ -2,323 +2,565 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Industrial Product Range | Taurus Polymers</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
-        rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            scroll-behavior: smooth;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Catalog | Taurus Polymers – Industrial &amp; Bakery Plastic Crates</title>
+  <meta name="description"
+    content="Browse Taurus Polymers' complete range of industrial and bakery plastic crates. HDPE virgin material. Available from 12L to 183L capacity. ISO 9001:2015 certified. Request a quote today.">
+  <meta name="keywords"
+    content="industrial plastic crates, bakery crates, HDPE crates catalog, plastic crate dimensions, CCL crates, CSP crates, Tamil Nadu manufacturer">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.tauruspolymers.in/products.html">
 
-        /* Prevents the menu from flickering or staying hidden */
-        [x-cloak] {
-            display: none !important;
-        }
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Product Catalog | Taurus Polymers – Industrial & Bakery Crates">
+  <meta property="og:description"
+    content="Complete range of HDPE industrial and bakery crates. 12L to 183L. ISO certified. Made in Tamil Nadu.">
+  <meta property="og:image" content="https://www.tauruspolymers.in/logo.jpeg">
+  <meta property="og:url" content="https://www.tauruspolymers.in/products.html">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="manifest" href="site.webmanifest">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;600;700;800;900&display=swap"
+    rel="stylesheet">
 
-        /* Add padding to your body so the fixed header doesn't cover your Hero text */
-        body {
-            padding-top: 60px;
-            /* Adjust this based on your header height */
-        }
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/style.css">
 
-        [x-cloak] {
-            display: none !important;
-        }
+  <style>
+    .filter-btn {
+      padding: 0.625rem 1.25rem;
+      border-radius: 50px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: 1.5px solid #e2e8f0;
+      background: #fff;
+      color: #334155;
+      transition: all 0.25s ease;
+    }
 
-        .product-card:hover .product-image {
-            transform: scale(1.1);
-        }
+    .filter-btn:hover {
+      border-color: #0B2D4D;
+      color: #0B2D4D;
+    }
 
-        .bg-navy {
-            background-color: #0B2D4D;
-        }
+    .filter-btn.active {
+      background: #F26522;
+      border-color: #F26522;
+      color: #fff;
+    }
 
-        .text-orange {
-            color: #F26522;
-        }
+    .prod-card {
+      background: #fff;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid #f1f5f9;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
 
-        .bg-orange {
-            background-color: #F26522;
-        }
-    </style>
+    .prod-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(11, 45, 77, 0.14);
+    }
+
+    .prod-card-img {
+      height: 220px;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .prod-card-img img {
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+      transition: transform 0.6s ease;
+    }
+
+    .prod-card:hover .prod-card-img img {
+      transform: scale(1.07);
+    }
+
+    .prod-card-badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: #0B2D4D;
+      color: #fff;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 50px;
+    }
+
+    .prod-card-cap {
+      position: absolute;
+      bottom: 1rem;
+      right: 1rem;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(4px);
+      color: #0B2D4D;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 0.35rem 0.875rem;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .prod-card-body {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .prod-card-id {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 1.35rem;
+      color: #0B2D4D;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+    }
+
+    .prod-card-divider {
+      width: 36px;
+      height: 3px;
+      background: #F26522;
+      border-radius: 2px;
+      margin: 0.5rem 0 1rem;
+    }
+
+    .spec-table {
+      width: 100%;
+      margin-bottom: 1.25rem;
+    }
+
+    .spec-table td {
+      padding: 0.4rem 0;
+      font-size: 0.8rem;
+    }
+
+    .spec-table td:first-child {
+      color: #94a3b8;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.65rem;
+      width: 45%;
+    }
+
+    .spec-table td:last-child {
+      color: #0B2D4D;
+      font-weight: 700;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.85rem;
+    }
+
+    .material-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(11, 45, 77, 0.06);
+      color: #0B2D4D;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 50px;
+      margin-bottom: 1rem;
+    }
+
+    .inquire-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #0B2D4D;
+      color: #fff;
+      padding: 0.875rem 1.25rem;
+      border-radius: 14px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: auto;
+      transition: background 0.3s;
+    }
+
+    .inquire-btn:hover {
+      background: #F26522;
+    }
+
+    .cat-section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: #0B2D4D;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.75rem 1.25rem;
+      background: #f8fafc;
+      border-radius: 14px;
+      border-left: 4px solid #F26522;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .cat-section-count {
+      background: #0B2D4D;
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 50px;
+      letter-spacing: 0.1em;
+    }
+
+    [x-cloak] {
+      display: none !important;
+    }
+
+    /* Fade-in animation for filtered cards */
+    @keyframes cardIn {
+      from {
+        opacity: 0;
+        transform: scale(0.96) translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .prod-card {
+      animation: cardIn 0.35s ease both;
+    }
+  </style>
 </head>
 
-<body class="bg-gray-50 text-slate-900" x-data="{ 
-    mobileMenu: false, 
-    scrolled: false, 
-    filter: 'all', 
-    products: [
-        /* INDUSTRIAL CRATES */
-        { id: 'CCL43120', type: 'industrial', cat: 'compact', cap: '12L', od: '400×300×120', idm: '365×265×115', img: 'https://www.cromaplast.co.in/assets/upload/pages/category/cover/1775470580.jpeg' },
-        { id: 'CCL43150', type: 'industrial', cat: 'compact', cap: '15L', od: '400×300×150', idm: '365×265×145', img: 'https://www.cromaplast.co.in/assets/upload/pages/category/cover/1775470614.jpeg' },
-        { id: 'CCL43220', type: 'industrial', cat: 'compact', cap: '20L', od: '400×300×220', idm: '365×265×215', img: 'https://www.cromaplast.co.in/assets/upload/pages/category/cover/1775470703.jpeg' },
-        { id: 'CSP-64120', type: 'industrial', cat: 'standard', cap: '25L', od: '600×400×120', idm: '565×365×115', img: 'https://www.cromaplast.co.in/assets/upload/pages/category/cover/1729150751.png' },
-        { id: 'CCL-64120', type: 'industrial', cat: 'standard', cap: '25L', od: '600×400×120', idm: '565×365×115', img: 'https://www.cromaplast.co.in/assets/upload/pages/category/cover/1729150784.png' },
-        { id: 'CSP-64220', type: 'industrial', cat: 'standard', cap: '45L', od: '600×400×220', idm: '565×365×215', img: 'https://www.cromaplast.co.in/assets/upload/pages/category/cover/1729150815.png' },
-        { id: 'CCL64220', type: 'industrial', cat: 'standard', cap: '45L', od: '600×400×220', idm: '565×365×215', img: 'https://www.cromaplast.co.in/assets/upload/pages/category/cover/1729150854.png' },
-        { id: 'CSP-64320', type: 'industrial', cat: 'standard', cap: '65L', od: '600×400×320', idm: '565×365×315', img: 'https://www.cromaplast.co.in/assets/upload/pages/category/cover/1729151152.png' },
-        { id: 'CCL-64320', type: 'industrial', cat: 'standard', cap: '65L', od: '600×400×320', idm: '565×365×315', img: 'https://www.cromaplast.co.in/assets/upload/pages/category/cover/1729151186.png' },
-        { id: 'CCL6545315', type: 'industrial', cat: 'large', cap: '76L', od: '650×450×315', idm: '610×410×305', img: 'https://www.cromaplast.co.in/assets/upload/pages/category/cover/1775471093.jpeg' },
-        { id: 'CCL64320-V', type: 'industrial', cat: 'standard', cap: '65L', od: '600×400×320', idm: '565×365×310', img: 'https://www.cromaplast.co.in/assets/upload/pages/category/cover/1775471635.jpeg' },
-        { id: 'CCL8157425', type: 'industrial', cat: 'large', cap: '183L', od: '810×570×425', idm: '760×538×415', img: 'https://www.cromaplast.co.in/assets/upload/pages/category/cover/1775471814.jpeg' },
-        
-        /* BAKERY CRATES */
-        { id: 'CSP-64220B', type: 'bakery', cat: 'bakery', cap: '45L', od: '600×400×220', idm: '565×365×215', img: 'https://www.cromaplast.co.in/assets/upload/pages/category/cover/1729152179.png' },
-        { id: 'CSP-64320', type: 'bakery', cat: 'bakery', cap: '65L', od: '600×400×320', idm: '565×365×315', img: 'https://www.cromaplast.co.in/assets/upload/pages/category/cover/1729152223.png' },
-        { id: 'CTP5748140', type: 'bakery', cat: 'bakery', cap: '20L', od: '570×480×140', idm: 'N/A', img: 'https://www.cromaplast.co.in/assets/upload/pages/category/cover/1775650670.jpg' },
-        { id: 'CCL5748140', type: 'bakery', cat: 'bakery', cap: '20L', od: '570×480×140', idm: 'N/A', img: 'https://www.cromaplast.co.in/assets/upload/pages/category/cover/1775645075.jpg' }
-    ]
-}" @scroll.window="scrolled = (window.pageYOffset > 50)">
+<body>
 
-    <header :class="scrolled ? 'bg-[#0B2D4D] shadow-2xl py-2' : 'bg-[#0B2D4D] py-3'"
-        class="fixed top-0 left-0 w-full z-[60] transition-all duration-500">
-        <nav class="container mx-auto px-6 flex justify-between items-center">
-            <div class="flex items-center space-x-3">
-                <img src="logo.jpeg" alt="Logo" class="h-9 md:h-10 object-contain rounded-lg bg-white p-1">
-                <div class="flex flex-col">
-                    <span
-                        class="text-lg md:text-xl font-black text-white leading-none uppercase tracking-tighter">Taurus</span>
-                    <span
-                        class="text-[8px] md:text-[10px] font-bold text-[#F26522] tracking-[0.2em] leading-none mt-1 uppercase">Polymers</span>
-                </div>
-            </div>
-
-            <div
-                class="hidden lg:flex space-x-8 items-center text-[11px] font-bold uppercase tracking-[0.15em] text-white">
-                <a href="index.html" class="hover:text-[#F26522] transition">Home</a>
-                <a href="about.html" class="hover:text-[#F26522] transition">About</a>
-                <a href="products.html"
-                    class="text-[#F26522] relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-[#F26522]">Products</a>
-                <a href="contact.html" class="hover:text-[#F26522] transition">Contact</a>
-                <a href="contact.html"
-                    class="bg-[#F26522] px-5 py-2 rounded-full text-white hover:bg-white hover:text-[#0B2D4D] transition-all shadow-xl">Get
-                    Quote</a>
-            </div>
-
-            <button @click="mobileMenu = true" class="lg:hidden p-2 text-white transition-transform active:scale-95">
-                <i data-lucide="menu" class="w-8 h-8 text-white"></i>
-            </button>
-        </nav>
-    </header>
-
-    <div x-cloak x-show="mobileMenu" class="fixed inset-0 z-[100] flex justify-end">
-        <div x-show="mobileMenu" x-transition:enter="transition duration-300" x-transition:enter-start="opacity-0"
-            x-transition:enter-end="opacity-100" class="absolute inset-0 bg-black/60 backdrop-blur-sm"
-            @click="mobileMenu = false"></div>
-
-        <div x-show="mobileMenu" x-transition:enter="transition ease-out duration-500 transform"
-            x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0"
-            class="relative bg-[#0B2D4D] w-80 h-full p-10 shadow-2xl border-l border-white/10">
-
-            <button @click="mobileMenu = false" class="absolute top-6 right-6 text-white hover:text-[#F26522]">
-                <i data-lucide="x" class="w-8 h-8"></i>
-            </button>
-
-            <div class="flex flex-col space-y-8 mt-16 text-xl font-bold text-white uppercase tracking-widest">
-                <a href="index.html" @click="mobileMenu = false" class="hover:text-[#F26522] transition">Home</a>
-                <a href="about.html" @click="mobileMenu = false" class="hover:text-[#F26522] transition">About</a>
-                <a href="products.html" @click="mobileMenu = false" class="text-[#F26522]">Products</a>
-                <a href="contact.html" @click="mobileMenu = false" class="hover:text-[#F26522] transition">Contact</a>
-
-                <a href="contact.html" @click="mobileMenu = false"
-                    class="bg-[#F26522] text-center py-4 rounded-xl mt-4 shadow-lg active:scale-95 transition-transform text-white">
-                    Request Quote
-                </a>
-            </div>
+  <!-- ===== HEADER ===== -->
+  <header id="site-header" class="always-navy">
+    <div class="container">
+      <nav class="nav-inner">
+        <a href="index.html" class="nav-logo">
+          <img src="logo.jpeg" alt="Taurus Polymers Logo" width="40" height="40">
+          <div class="nav-logo-text"><span>Taurus</span><span>Polymers</span></div>
+        </a>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="products.html" class="active">Products</a>
+          <a href="contact.html">Contact</a>
+          <a href="contact.html" class="btn btn-primary" style="padding:0.6rem 1.5rem;font-size:0.72rem;">Get Quote</a>
         </div>
+        <button class="nav-hamburger" id="hamburger"
+          aria-label="Open menu"><span></span><span></span><span></span></button>
+      </nav>
     </div>
-    <section class="pt-48 pb-20 bg-[#0B2D4D] text-center relative overflow-hidden">
+  </header>
+
+  <div class="mobile-overlay" id="mobile-overlay"></div>
+  <nav class="mobile-menu" id="mobile-menu">
+    <button class="mobile-menu-close" id="menu-close" aria-label="Close menu"><i data-lucide="x"
+        style="width:28px;height:28px;"></i></button>
+    <div class="mobile-menu-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="products.html" class="active">Products</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <a href="contact.html" class="mobile-cta">Request Quote</a>
+  </nav>
+
+  <!-- ===== PAGE HERO ===== -->
+  <div class="page-hero">
+    <div class="container" style="position:relative;z-index:1;">
+      <span class="eyebrow">HDPE Virgin Material · ISO Certified</span>
+      <h1>Product <span>Lineup</span></h1>
+      <p>Heavy-duty industrial and bakery-grade storage solutions — engineered for performance.</p>
+    </div>
+  </div>
+
+  <!-- ===== PRODUCT CATALOG ===== -->
+  <section class="section-py bg-[#f8fafc]" x-data="{
+    filter: 'all',
+    products: [
+      /* ── COMPACT INDUSTRIAL ── */
+      { id:'CCL43120', type:'industrial', cat:'Compact', cap:'12L', od:'400×300×120 mm', idm:'365×265×115 mm', wt:'~0.95 kg', load:'80 kg', img:'https://www.cromaplast.co.in/assets/upload/pages/category/cover/1775470580.jpeg', alt:'CCL43120 compact plastic crate 12L' },
+      { id:'CCL43150', type:'industrial', cat:'Compact', cap:'15L', od:'400×300×150 mm', idm:'365×265×145 mm', wt:'~1.10 kg', load:'100 kg', img:'https://www.cromaplast.co.in/assets/upload/pages/category/cover/1775470614.jpeg', alt:'CCL43150 compact plastic crate 15L' },
+      { id:'CCL43220', type:'industrial', cat:'Compact', cap:'20L', od:'400×300×220 mm', idm:'365×265×215 mm', wt:'~1.45 kg', load:'120 kg', img:'https://www.cromaplast.co.in/assets/upload/pages/category/cover/1775470703.jpeg', alt:'CCL43220 compact plastic crate 20L' },
+      /* ── STANDARD INDUSTRIAL ── */
+      { id:'CSP-64120', type:'industrial', cat:'Standard', cap:'25L', od:'600×400×120 mm', idm:'565×365×115 mm', wt:'~1.65 kg', load:'150 kg', img:'https://www.cromaplast.co.in/assets/upload/pages/category/cover/1729150751.png', alt:'CSP-64120 standard crate 25L' },
+      { id:'CCL-64120', type:'industrial', cat:'Standard', cap:'25L', od:'600×400×120 mm', idm:'565×365×115 mm', wt:'~1.65 kg', load:'150 kg', img:'https://www.cromaplast.co.in/assets/upload/pages/category/cover/1729150784.png', alt:'CCL-64120 standard crate 25L' },
+      { id:'CSP-64220', type:'industrial', cat:'Standard', cap:'45L', od:'600×400×220 mm', idm:'565×365×215 mm', wt:'~2.35 kg', load:'200 kg', img:'https://www.cromaplast.co.in/assets/upload/pages/category/cover/1729150815.png', alt:'CSP-64220 standard crate 45L' },
+      { id:'CCL64220',  type:'industrial', cat:'Standard', cap:'45L', od:'600×400×220 mm', idm:'565×365×215 mm', wt:'~2.35 kg', load:'200 kg', img:'https://www.cromaplast.co.in/assets/upload/pages/category/cover/1729150854.png', alt:'CCL64220 standard crate 45L' },
+      { id:'CSP-64320', type:'industrial', cat:'Standard', cap:'65L', od:'600×400×320 mm', idm:'565×365×315 mm', wt:'~3.00 kg', load:'250 kg', img:'https://www.cromaplast.co.in/assets/upload/pages/category/cover/1729151152.png', alt:'CSP-64320 standard crate 65L' },
+      { id:'CCL-64320', type:'industrial', cat:'Standard', cap:'65L', od:'600×400×320 mm', idm:'565×365×315 mm', wt:'~3.00 kg', load:'250 kg', img:'https://www.cromaplast.co.in/assets/upload/pages/category/cover/1729151186.png', alt:'CCL-64320 standard crate 65L' },
+      { id:'CCL64320-V', type:'industrial', cat:'Standard', cap:'65L', od:'600×400×320 mm', idm:'565×365×310 mm', wt:'~3.05 kg', load:'250 kg', img:'https://www.cromaplast.co.in/assets/upload/pages/category/cover/1775471635.jpeg', alt:'CCL64320-V ventilated crate 65L' },
+      /* ── LARGE INDUSTRIAL ── */
+      { id:'CCL6545315', type:'industrial', cat:'Large', cap:'76L', od:'650×450×315 mm', idm:'610×410×305 mm', wt:'~3.80 kg', load:'350 kg', img:'https://www.cromaplast.co.in/assets/upload/pages/category/cover/1775471093.jpeg', alt:'CCL6545315 large crate 76L' },
+      { id:'CCL8157425', type:'industrial', cat:'Large', cap:'183L', od:'810×570×425 mm', idm:'760×538×415 mm', wt:'~7.20 kg', load:'500 kg', img:'https://www.cromaplast.co.in/assets/upload/pages/category/cover/1775471814.jpeg', alt:'CCL8157425 super jumbo crate 183L' },
+      /* ── BAKERY CRATES ── */
+      { id:'CSP-64220B', type:'bakery', cat:'Bakery', cap:'45L', od:'600×400×220 mm', idm:'565×365×215 mm', wt:'~2.20 kg', load:'150 kg', img:'https://www.cromaplast.co.in/assets/upload/pages/category/cover/1729152179.png', alt:'CSP-64220B bakery crate 45L' },
+      { id:'CSP-64320B', type:'bakery', cat:'Bakery', cap:'65L', od:'600×400×320 mm', idm:'565×365×315 mm', wt:'~2.90 kg', load:'180 kg', img:'https://www.cromaplast.co.in/assets/upload/pages/category/cover/1729152223.png', alt:'CSP-64320B bakery crate 65L' },
+      { id:'CTP5748140', type:'bakery', cat:'Bakery', cap:'20L', od:'570×480×140 mm', idm:'N/A', wt:'~1.55 kg', load:'100 kg', img:'https://www.cromaplast.co.in/assets/upload/pages/category/cover/1775650670.jpg', alt:'CTP5748140 bakery tray 20L' },
+      { id:'CCL5748140', type:'bakery', cat:'Bakery', cap:'20L', od:'570×480×140 mm', idm:'N/A', wt:'~1.50 kg', load:'100 kg', img:'https://www.cromaplast.co.in/assets/upload/pages/category/cover/1775645075.jpg', alt:'CCL5748140 bakery crate 20L' }
+    ],
+    get filtered() {
+      return this.filter === 'all' ? this.products : this.products.filter(p => p.type === this.filter);
+    },
+    get industrialCount() { return this.products.filter(p => p.type === 'industrial').length; },
+    get bakeryCount() { return this.products.filter(p => p.type === 'bakery').length; }
+  }" xmlns:x="http://www.w3.org/1999/xhtml">
+    <div class="container">
+
+      <!-- Filter bar -->
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.625rem;margin-bottom:3rem;">
+        <button @click="filter='all'" :class="filter==='all' ? 'active' : ''" class="filter-btn">
+          All Products (<span x-text="products.length"></span>)
+        </button>
+        <button @click="filter='industrial'" :class="filter==='industrial' ? 'active' : ''" class="filter-btn">
+          Industrial Crates (<span x-text="industrialCount"></span>)
+        </button>
+        <button @click="filter='bakery'" :class="filter==='bakery' ? 'active' : ''" class="filter-btn">
+          Bakery Crates (<span x-text="bakeryCount"></span>)
+        </button>
+      </div>
+
+      <!-- Products grid -->
+      <div x-show="filter==='all' || filter==='industrial'" x-transition>
+        <div class="cat-section-title" x-show="filter==='all'">
+          <i data-lucide="package" style="width:18px;height:18px;color:#F26522;"></i>
+          Industrial Crates
+          <span class="cat-section-count" x-text="industrialCount + ' models'"></span>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+          <template x-for="p in products.filter(p => p.type === 'industrial')" :key="p.id">
+            <div class="prod-card" x-show="filter==='all' || filter==='industrial'">
+              <div class="prod-card-img">
+                <img :src="p.img" :alt="p.alt" loading="lazy">
+                <div class="prod-card-badge" x-text="p.cat"></div>
+                <div class="prod-card-cap" x-text="p.cap"></div>
+              </div>
+              <div class="prod-card-body">
+                <div class="prod-card-id" x-text="p.id"></div>
+                <div class="prod-card-divider"></div>
+                <div class="material-badge"><i data-lucide="shield-check" style="width:11px;height:11px;"></i> HDPE
+                  Virgin</div>
+                <table class="spec-table">
+                  <tr>
+                    <td>Outer Dim.</td>
+                    <td x-text="p.od"></td>
+                  </tr>
+                  <template x-if="p.idm !== 'N/A'">
+                    <tr>
+                      <td>Inner Dim.</td>
+                      <td x-text="p.idm"></td>
+                    </tr>
+                  </template>
+                  <tr>
+                    <td>Capacity</td>
+                    <td x-text="p.cap"></td>
+                  </tr>
+                  <tr>
+                    <td>Weight</td>
+                    <td x-text="p.wt"></td>
+                  </tr>
+                  <tr style="border-top:1px solid #f1f5f9;">
+                    <td>Max Load</td>
+                    <td x-text="p.load" style="color:#F26522;"></td>
+                  </tr>
+                </table>
+                <a :href="'contact.html?product=' + p.id" class="inquire-btn">
+                  <span>Inquire Now</span>
+                  <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+                </a>
+              </div>
+            </div>
+          </template>
+        </div>
+      </div>
+
+      <div x-show="filter==='all' || filter==='bakery'" x-transition>
+        <div class="cat-section-title" x-show="filter==='all'">
+          <i data-lucide="wheat" style="width:18px;height:18px;color:#F26522;"></i>
+          Bakery Crates
+          <span class="cat-section-count" x-text="bakeryCount + ' models'"></span>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <template x-for="p in products.filter(p => p.type === 'bakery')" :key="p.id">
+            <div class="prod-card" x-show="filter==='all' || filter==='bakery'">
+              <div class="prod-card-img">
+                <img :src="p.img" :alt="p.alt" loading="lazy">
+                <div class="prod-card-badge" x-text="p.cat"></div>
+                <div class="prod-card-cap" x-text="p.cap"></div>
+              </div>
+              <div class="prod-card-body">
+                <div class="prod-card-id" x-text="p.id"></div>
+                <div class="prod-card-divider"></div>
+                <div class="material-badge"><i data-lucide="shield-check" style="width:11px;height:11px;"></i> HDPE
+                  Virgin</div>
+                <table class="spec-table">
+                  <tr>
+                    <td>Outer Dim.</td>
+                    <td x-text="p.od"></td>
+                  </tr>
+                  <template x-if="p.idm !== 'N/A'">
+                    <tr>
+                      <td>Inner Dim.</td>
+                      <td x-text="p.idm"></td>
+                    </tr>
+                  </template>
+                  <tr>
+                    <td>Capacity</td>
+                    <td x-text="p.cap"></td>
+                  </tr>
+                  <tr>
+                    <td>Weight</td>
+                    <td x-text="p.wt"></td>
+                  </tr>
+                  <tr style="border-top:1px solid #f1f5f9;">
+                    <td>Max Load</td>
+                    <td x-text="p.load" style="color:#F26522;"></td>
+                  </tr>
+                </table>
+                <a :href="'contact.html?product=' + p.id" class="inquire-btn">
+                  <span>Inquire Now</span>
+                  <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+                </a>
+              </div>
+            </div>
+          </template>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CUSTOM SOLUTIONS BANNER ===== -->
+  <section class="section-py bg-white">
+    <div class="container">
+      <div
+        style="background:#0B2D4D;border-radius:24px;padding:3rem;display:flex;flex-direction:column;gap:1.5rem;align-items:center;text-align:center;position:relative;overflow:hidden;">
         <div
-            class="absolute inset-0 opacity-10 bg-[radial-gradient(#F26522_1px,transparent_1px)] [background-size:20px_20px]">
+          style="position:absolute;top:-40px;right:-40px;width:220px;height:220px;background:rgba(242,101,34,0.08);border-radius:50%;pointer-events:none;">
         </div>
-        <div class="container mx-auto px-6 relative z-10">
-            <h1 class="text-5xl md:text-7xl font-black text-white mb-6 tracking-tighter uppercase">Product <span
-                    class="text-[#F26522]">Lineup</span></h1>
-            <p class="text-gray-400 max-w-2xl mx-auto text-lg italic uppercase tracking-widest font-medium">Heavy Duty &
-                Bakery Grade Storage Solutions</p>
+        <span class="eyebrow">Custom Solutions</span>
+        <h2
+          style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(1.75rem,4vw,2.5rem);color:#fff;text-transform:uppercase;line-height:1.1;">
+          Don't See What You Need?</h2>
+        <p style="color:rgba(255,255,255,0.6);max-width:480px;font-size:0.95rem;margin:0;">We design and manufacture
+          custom crates to your exact specifications — dimensions, load ratings, venting patterns, colours, and
+          branding.</p>
+        <a href="contact.html" class="btn btn-primary">Discuss Custom Order</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo"><img src="logo.jpeg" alt="Taurus Polymers" width="44" height="44">
+            <div class="nav-logo-text"><span style="font-size:1.1rem;">TAURUS</span><span>Polymers</span></div>
+          </a>
+          <p>Precision-engineered plastic storage solutions for India's industrial landscape. Made in India, trusted
+            nationwide.</p>
         </div>
-    </section>
-
-    <section class="py-20">
-        <div class="container mx-auto px-6">
-
-            <div class="flex flex-wrap justify-center gap-3 mb-16">
-                <button @click="filter = 'all'"
-                    :class="filter === 'all' ? 'bg-[#F26522] text-white' : 'bg-white text-[#0B2D4D] hover:bg-gray-100'"
-                    class="px-8 py-3 rounded-xl font-black text-[10px] uppercase tracking-widest transition-all shadow-md border border-gray-100">All
-                    Products</button>
-                <button @click="filter = 'industrial'"
-                    :class="filter === 'industrial' ? 'bg-[#F26522] text-white' : 'bg-white text-[#0B2D4D] hover:bg-gray-100'"
-                    class="px-8 py-3 rounded-xl font-black text-[10px] uppercase tracking-widest transition-all shadow-md border border-gray-100">Industrial
-                    Crates</button>
-                <button @click="filter = 'bakery'"
-                    :class="filter === 'bakery' ? 'bg-[#F26522] text-white' : 'bg-white text-[#0B2D4D] hover:bg-gray-100'"
-                    class="px-8 py-3 rounded-xl font-black text-[10px] uppercase tracking-widest transition-all shadow-md border border-gray-100">Bakery
-                    Crates</button>
-            </div>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
-                <template x-for="p in products" :key="p.id">
-                    <div x-show="filter === 'all' || filter === p.type"
-                        x-transition:enter="transition ease-out duration-300"
-                        x-transition:enter-start="opacity-0 transform scale-95"
-                        x-transition:enter-end="opacity-100 transform scale-100"
-                        class="product-card group bg-white rounded-[40px] overflow-hidden shadow-sm hover:shadow-2xl border border-gray-100 flex flex-col h-full transition-all duration-500">
-
-                        <div class="h-72 bg-gray-50 flex items-center justify-center p-12 relative overflow-hidden">
-                            <img :src="p.img" :alt="p.id"
-                                class="product-image w-full h-full object-contain transition-transform duration-700">
-                            <div class="absolute top-6 left-6 bg-[#0B2D4D] text-white text-[9px] font-black px-4 py-2 rounded-full uppercase tracking-widest shadow-lg"
-                                x-text="p.type"></div>
-                            <div class="absolute bottom-6 right-6 bg-white/90 backdrop-blur-md text-[#0B2D4D] text-[10px] font-black px-4 py-2 rounded-xl border border-gray-200"
-                                x-text="p.cap"></div>
-                        </div>
-
-                        <div class="p-8 flex flex-col flex-grow">
-                            <div class="mb-6">
-                                <h3 class="text-2xl font-black text-[#0B2D4D] uppercase italic tracking-tighter mb-1"
-                                    x-text="p.id"></h3>
-                                <div class="w-10 h-1 bg-[#F26522]"></div>
-                            </div>
-
-                            <div class="space-y-4 mb-8 bg-gray-50 p-5 rounded-3xl border border-gray-100">
-                                <div class="flex justify-between items-center">
-                                    <span class="text-[10px] text-gray-400 font-black uppercase tracking-widest">Outer
-                                        Dim.</span>
-                                    <span class="text-sm text-[#0B2D4D] font-black" x-text="p.od + ' mm'"></span>
-                                </div>
-                                <div class="flex justify-between items-center" x-show="p.idm !== 'N/A'">
-                                    <span class="text-[10px] text-gray-400 font-black uppercase tracking-widest">Inner
-                                        Dim.</span>
-                                    <span class="text-sm text-[#0B2D4D] font-bold" x-text="p.idm + ' mm'"></span>
-                                </div>
-                                <div class="flex justify-between items-center pt-3 border-t border-gray-200">
-                                    <span
-                                        class="text-[10px] text-[#F26522] font-black uppercase tracking-widest">Material</span>
-                                    <span class="text-[10px] text-[#0B2D4D] font-black uppercase">HDPE Virgin</span>
-                                </div>
-                            </div>
-
-                            <div class="mt-auto">
-                                <a href="contact.html"
-                                    class="w-full flex justify-between items-center bg-[#0B2D4D] text-white px-6 py-4 rounded-2xl font-black text-xs uppercase tracking-widest group-hover:bg-[#F26522] transition-all duration-300">
-                                    <span>Inquire Now</span>
-                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </template>
-            </div>
+        <div>
+          <p class="footer-heading">Navigation</p>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
         </div>
-    </section>
-    <!-- ===== FOOTER ===== -->
-    <footer class="bg-navy text-white pt-24 pb-12 border-t border-white/5">
-        <div class="container mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12 mb-20">
-
-            <div class="col-span-1">
-                <div class="flex items-center space-x-3 mb-8">
-                    <img src="logo.jpeg" alt="Taurus Polymers"
-                        class="h-12 w-12 rounded-lg object-contain bg-white p-1 shadow-lg">
-                    <div class="flex flex-col">
-                        <span class="text-xl font-black tracking-tighter leading-none">TAURUS</span>
-                        <span
-                            class="text-[10px] font-bold text-orange tracking-[0.2em] leading-none uppercase mt-1">Polymers</span>
-                    </div>
-                </div>
-                <p class="text-gray-400 leading-relaxed text-sm">
-                    Precision-engineered plastic storage solutions for the global industrial landscape. Made in India,
-                    Trusted Worldwide.
-                </p>
+        <div>
+          <p class="footer-heading">Headquarters</p>
+          <div class="footer-contact-item">
+            <div class="footer-contact-icon"><i data-lucide="map-pin"></i></div>
+            <div class="footer-contact-text">
+              <p>Factory &amp; Office</p>
+              <p>394, SF No. 11/1B, Main Road,<br>Mathur, Pudukkottai, TN – 622 515</p>
             </div>
-
-            <div>
-                <h4 class="text-sm font-black uppercase tracking-[0.2em] text-orange mb-8">Navigation</h4>
-                <ul class="space-y-4 text-gray-300 font-medium text-sm">
-                    <li><a href="index.html"
-                            class="hover:text-orange transition-colors duration-300 flex items-center gap-2"><span
-                                class="w-1.5 h-1.5 bg-orange rounded-full"></span> Home</a></li>
-                    <li><a href="about.html"
-                            class="hover:text-orange transition-colors duration-300 flex items-center gap-2"><span
-                                class="w-1.5 h-1.5 bg-orange rounded-full"></span> About Us</a></li>
-                    <li><a href="products.html"
-                            class="hover:text-orange transition-colors duration-300 flex items-center gap-2"><span
-                                class="w-1.5 h-1.5 bg-orange rounded-full"></span> Products</a></li>
-                    <li><a href="contact.html"
-                            class="hover:text-orange transition-colors duration-300 flex items-center gap-2"><span
-                                class="w-1.5 h-1.5 bg-orange rounded-full"></span> Contact</a></li>
-                </ul>
+          </div>
+          <div class="footer-contact-item">
+            <div class="footer-contact-icon"><i data-lucide="phone-call"></i></div>
+            <div class="footer-contact-text">
+              <p>Direct Line</p><a href="tel:+918667892256">+91 86678 92256</a>
             </div>
-
-            <div>
-                <h4 class="text-sm font-black uppercase tracking-[0.2em] text-orange mb-8">Headquarters</h4>
-                <div class="space-y-4 text-gray-300 text-sm">
-                    <p class="leading-loose">
-                        <strong class="text-white block mb-1">Factory & Office:</strong>
-                        394, SF No. 11/1B, Main Road,<br>
-                        Mathur, Pudukkottai District,<br>
-                        Tamil Nadu – 622 515
-                    </p>
-                    <div class="pt-2">
-                        <p class="text-[10px] font-black uppercase text-gray-500 tracking-widest mb-1">Direct Line</p>
-                        <a href="tel:+918667892256"
-                            class="text-lg font-black text-white hover:text-orange transition-colors flex items-center gap-2">
-                            <i data-lucide="phone-call" class="w-4 h-4 text-orange"></i> 86678 92256
-                        </a>
-                    </div>
-                </div>
+          </div>
+          <div class="footer-contact-item">
+            <div class="footer-contact-icon"><i data-lucide="mail"></i></div>
+            <div class="footer-contact-text">
+              <p>Email</p><a href="mailto:sales@tauruspolymers.in">sales@tauruspolymers.in</a>
             </div>
-
-            <div>
-                <h4 class="text-sm font-black uppercase tracking-[0.2em] text-orange mb-8">Resources</h4>
-                <div class="flex flex-col space-y-3">
-
-                    <a href="#gallery"
-                        class="group flex items-center space-x-3 bg-white/5 p-3 rounded-xl hover:bg-orange transition-all duration-300">
-                        <img src="logo.jpeg" class="w-6 h-6 rounded-md object-contain bg-white p-0.5">
-                        <span
-                            class="text-xs font-bold text-gray-300 group-hover:text-white uppercase tracking-wider">Photo
-                            Gallery</span>
-                    </a>
-
-                    <a href="catalog.pdf" target="_blank"
-                        class="group flex items-center space-x-3 bg-white/5 p-3 rounded-xl hover:bg-orange transition-all duration-300">
-                        <img src="logo.jpeg" class="w-6 h-6 rounded-md object-contain bg-white p-0.5">
-                        <span
-                            class="text-xs font-bold text-gray-300 group-hover:text-white uppercase tracking-wider">Download
-                            Catalog</span>
-                    </a>
-
-                    <div class="mt-4 p-3 border border-white/5 rounded-xl bg-navy/50">
-                        <p class="text-[9px] text-gray-500 font-black uppercase tracking-[0.2em] mb-1">GST Registration
-                        </p>
-                        <p class="text-xs text-orange font-mono font-bold">33AAYFT7271Q1Z0</p>
-                    </div>
-                </div>
-            </div>
+          </div>
         </div>
-
-        <div
-            class="container mx-auto px-6 pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-gray-500 text-[10px] font-bold uppercase tracking-[0.2em]">
-            <div class="flex items-center space-x-2">
-                <span>© 2026 TAURUS POLYMERS PVT LTD.</span>
-            </div>
-            <div class="mt-4 md:mt-0 flex items-center space-x-6">
-                <span class="flex items-center gap-2"><i data-lucide="shield-check" class="w-3 h-3 text-orange"></i> ISO
-                    9001:2015 CERTIFIED</span>
-                <span class="hidden md:inline">|</span>
-                <span>MADE IN INDIA</span>
-            </div>
+        <div>
+          <p class="footer-heading">Quick Links</p>
+          <ul class="footer-links">
+            <li><a href="products.html">Product Catalog</a></li>
+            <li><a href="contact.html">Request a Quote</a></li>
+          </ul>
+          <div
+            style="margin-top:1.5rem;padding:0.875rem;border:1px solid rgba(255,255,255,0.07);border-radius:12px;background:rgba(0,0,0,0.15);">
+            <p
+              style="font-size:0.6rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:4px;">
+              GST Registration</p>
+            <p style="font-family:'Barlow Condensed',sans-serif;font-size:0.85rem;font-weight:700;color:#F26522;">
+              33AAYFT7271Q1Z0</p>
+          </div>
         </div>
-    </footer>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Taurus Polymers Pvt. Ltd. All rights reserved.</p>
+        <div class="badges"><span><i data-lucide="shield-check"></i> ISO 9001:2015 Certified</span><span>Made in
+            India</span></div>
+      </div>
+    </div>
+  </footer>
 
-    <script>lucide.createIcons();</script>
+  <a href="https://wa.me/918667892256?text=Hello%2C%20I%20am%20interested%20in%20your%20plastic%20crates."
+    class="whatsapp-btn" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24">
+      <path
+        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+    </svg>
+  </a>
+  <button id="back-top" class="back-top" aria-label="Back to top"><i data-lucide="arrow-up"></i></button>
+
+  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script src="assets/main.js"></script>
 </body>
 
 </html>
